@@ -6,21 +6,22 @@
   <div class="page-width cwi-section__inner">
     <div class="cwi">
 
-      {%- comment -%} Foto de fundo dentro do .cwi para respeitar o border-radius {%- endcomment -%}
-      {%- if section.settings.image -%}
-        <img
-          src="{{ section.settings.image | image_url: width: 1400 }}"
-          alt=""
-          class="cwi__bg-full"
-          width="1400"
-          height="600"
-          loading="eager"
-          fetchpriority="high"
-        >
-      {%- endif -%}
-
-      <!-- ── Painel esquerdo: título + botão (transparente, foto vem do fundo da seção) ── -->
+      <!-- ── Painel esquerdo: fundo sólido + foto + título/botão (modelo Imperiojaleco) ── -->
       <div class="cwi__panel" id="cwi-panel-{{ section.id }}">
+        {%- comment -%} Foto fica dentro do painel, na parte inferior, atrás do título/botão {%- endcomment -%}
+        {%- if section.settings.image -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 800 }}"
+            alt=""
+            class="cwi__panel-image"
+            width="800"
+            height="1000"
+            loading="eager"
+            fetchpriority="high"
+          >
+          <span class="cwi__panel-fade" aria-hidden="true"></span>
+        {%- endif -%}
+
         <div class="cwi__panel-top">
           {%- if section.settings.title != blank -%}
             <h2 class="cwi__title">{{ section.settings.title | escape }}</h2>
@@ -76,11 +77,16 @@
 </section>
 
 <style>
-  /* Fundo colorido da seção — base quando não há foto, apenas mobile */
-  @media screen and (max-width: 768px) {
-    #cwi-section-{{ section.id }} {
-      background-color: {{ section.settings.background1 }} !important;
-    }
+  /* Fundo da seção (área dos cards) e do painel esquerdo */
+  #cwi-section-{{ section.id }} {
+    background-color: {{ section.settings.section_background | default: '#f2f2f2' }};
+  }
+  #cwi-panel-{{ section.id }} {
+    background-color: {{ section.settings.background1 | default: '#e5e4e4' }};
+  }
+  /* Degradê que integra a foto ao fundo do painel */
+  #cwi-panel-{{ section.id }} .cwi__panel-fade {
+    background: linear-gradient(to bottom, {{ section.settings.background1 | default: '#e5e4e4' }} 0%, transparent 40%);
   }
   /* Cor do título */
   #cwi-panel-{{ section.id }} .cwi__title {
@@ -130,16 +136,22 @@
     },
     {
       "type": "color",
+      "id": "section_background",
+      "label": "Fundo atrás dos cards",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "color",
       "id": "background1",
-      "label": "Cor de fundo",
-      "info": "Aparece em toda a seção (inclusive atrás dos cards). Usada quando não há foto.",
-      "default": "#d4a0a5"
+      "label": "Cor do painel esquerdo",
+      "info": "Fundo do painel onde ficam o título, o botão e a foto.",
+      "default": "#e5e4e4"
     },
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Foto de fundo",
-      "info": "Aparece em TODA a seção — atrás do painel e dos cards. Recomendado: 1400 x 600px horizontal."
+      "label": "Foto do painel",
+      "info": "Aparece dentro do painel esquerdo, atrás do título e do botão. Recomendado: imagem vertical com fundo liso."
     },
     {
       "type": "header",
@@ -149,7 +161,7 @@
       "type": "color",
       "id": "text_color",
       "label": "Cor do título",
-      "default": "#ffffff"
+      "default": "#3a3a3a"
     },
     {
       "type": "text",

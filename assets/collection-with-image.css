@@ -9,18 +9,27 @@
   overflow: hidden;
 }
 
-/* Foto de fundo dentro do .cwi — fica atrás de tudo, clippada pelo border-radius */
-.cwi__bg-full {
+/* Foto dentro do painel esquerdo — modelo Imperiojaleco */
+.cwi__panel-image {
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 68%;
   object-fit: cover;
-  object-position: left center;
+  object-position: center bottom;
   display: block;
   z-index: 0;
-  border-radius: inherit;
+  pointer-events: none;
+  border-radius: 0 0 20px 20px;
+}
+
+/* Degradê que suaviza a transição entre o fundo do painel e a foto (cor injetada no Liquid) */
+.cwi__panel-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .cwi-section__inner {
@@ -142,8 +151,8 @@
 }
 
 .cwi__item .product-card__image-wrapper {
-  aspect-ratio: 3 / 4 !important;
-  min-height: 280px !important;
+  aspect-ratio: 1 / 1 !important;
+  min-height: 0 !important;
   border-radius: 14px !important;
   overflow: hidden !important;
 }
@@ -152,13 +161,24 @@
   background: #ffffff !important;
 }
 
+/* Tipografia dos cards igual ao modelo: título e preço compactos */
+.cwi__item .product-card__title,
+.cwi__item .product-card__price-current,
+.cwi__item .product-card__price-dash {
+  font-size: 16px !important;
+}
+
+.cwi__item .product-card__title {
+  font-weight: 700 !important;
+}
+
 /* Placeholder */
 .cwi__placeholder-card { background: #fff; border-radius: 20px; overflow: hidden; }
 .cwi__placeholder-img { height: 260px; background: #f0f0f0; }
 .cwi__placeholder-info { padding: 12px; color: #bbb; font-size: 12px; text-align: center; }
 
 /* ======================================================
-   SETAS — aparecem só no hover da seção
+   SETAS — sempre visíveis (modelo Imperiojaleco)
    ====================================================== */
 .cwi__arrow {
   position: absolute;
@@ -176,16 +196,7 @@
   align-items: center;
   justify-content: center;
   color: #1c1c1c;
-  transition: background 0.2s, color 0.2s, transform 0.2s, opacity 0.2s;
-  /* escondidas por padrão */
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* aparecem quando o mouse está sobre a seção */
-.cwi:hover .cwi__arrow {
-  opacity: 1;
-  pointer-events: auto;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 
 .cwi__arrow:hover {
@@ -202,7 +213,6 @@
    ====================================================== */
 @media screen and (max-width: 768px) {
   .cwi-section { padding: 0 0 20px; overflow: visible; }
-  .cwi__bg-full { display: none; }
   .cwi {
     flex-direction: column; gap: 0; min-height: auto;
     border-radius: 16px 16px 0 0;
@@ -211,8 +221,9 @@
   }
   .cwi__panel {
     flex: none; width: 100%; max-width: 100%;
-    min-height: 120px; border-radius: 16px 16px 0 0; padding: 16px 14px;
+    min-height: 210px; border-radius: 16px 16px 0 0; padding: 16px 14px;
   }
+  .cwi__panel-image { height: 72%; border-radius: 0 0 16px 16px; }
   .cwi__title { font-size: 14px; }
   .cwi__cta { padding: 7px 14px; font-size: 12px; }
   .cwi__arrow { display: none; }
@@ -233,10 +244,6 @@
     scroll-snap-align: start;
   }
   .cwi__item .product-card__image-wrapper { min-height: 240px !important; }
-}
-
-@media screen and (min-width: 769px) {
-  .cwi-section { background: transparent !important; }
 }
 
 @media screen and (min-width: 641px) and (max-width: 999px) {
