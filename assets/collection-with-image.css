@@ -58,11 +58,12 @@
 }
 
 .cwi__title {
-  font-size: 18px;
+  font-size: clamp(11px, 1.1vw, 15px);
   font-weight: 900;
   line-height: 1.15;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
+  white-space: nowrap;
   margin: 0 0 14px;
   color: #fff;
 }
@@ -366,7 +367,6 @@
     flex: none; width: 100%; max-width: 100%;
     min-height: 210px; border-radius: 16px 16px 0 0; padding: 16px 14px;
   }
-  .cwi__title { font-size: 14px; }
   .cwi__cta { padding: 7px 14px; font-size: 12px; }
   .cwi__arrow { display: none; }
   .cwi__track {
@@ -394,7 +394,6 @@
 
 @media screen and (min-width: 1000px) {
   .cwi__panel { flex: 0 0 248px; max-width: 262px; padding: 28px 24px; }
-  .cwi__title { font-size: 20px; }
   .cwi__item { width: 240px; }
   .cwi__track { padding: 16px 52px 16px 8px; }
 }
