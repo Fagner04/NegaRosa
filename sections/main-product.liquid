@@ -1016,7 +1016,7 @@
   /* Card de ações ao lado do formulário (modelo Imperiojaleco) */
   .product-info__action-cards {
     display: grid;
-    grid-template-columns: minmax(0, 0.4fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     margin: var(--space-2) 0;
   }
@@ -1042,6 +1042,7 @@
     font-weight: 700;
     text-align: left;
     cursor: pointer;
+    white-space: nowrap;
   }
   .size-guide-trigger::after {
     content: '›';
