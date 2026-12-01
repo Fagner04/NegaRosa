@@ -80,7 +80,7 @@
     background-image: url('{{ panel_image_url }}');
     background-repeat: no-repeat;
     background-position: {{ section.settings.image_position | default: '0% bottom' }};
-    background-size: auto {{ section.settings.image_zoom | default: 150 }}%;
+    background-size: cover;
     {%- endif -%}
   }
   /* Cor do título */
@@ -166,22 +166,11 @@
       "label": "Posição da foto",
       "info": "Ajuste se a modela ficar cortada lateralmente.",
       "options": [
-        { "value": "0% bottom", "label": "Modela inteira (padrão)" },
-        { "value": "8% bottom", "label": "Um pouco mais à esquerda" },
-        { "value": "16% bottom", "label": "Bem à esquerda" }
+        { "value": "0% bottom", "label": "Esquerda (padrão)" },
+        { "value": "50% bottom", "label": "Centro" },
+        { "value": "100% bottom", "label": "Direita" }
       ],
       "default": "0% bottom"
-    },
-    {
-      "type": "range",
-      "id": "image_zoom",
-      "label": "Zoom da foto",
-      "info": "Aumenta a foto dentro do painel.",
-      "min": 100,
-      "max": 200,
-      "step": 5,
-      "unit": "%",
-      "default": 150
     },
     {
       "type": "header",
