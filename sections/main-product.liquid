@@ -1019,6 +1019,7 @@
   .product-info__action-cards {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
     gap: 8px;
     margin: var(--space-2) 0;
   }
@@ -1067,7 +1068,8 @@
   /* O snippet da tabela injeta CSS depois deste bloco — força o mesmo visual dos cards */
   size-guide-modal .size-guide-trigger {
     display: flex !important;
-    width: 100% !important;
+    width: auto !important;
+    min-width: 220px !important;
     min-height: 40px !important;
     padding: 5px 10px !important;
     margin: 0 !important;
@@ -1079,6 +1081,7 @@
     text-decoration: none !important;
     font-size: 13px !important;
     font-weight: 700 !important;
+    overflow: hidden !important;
   }
   size-guide-modal .size-guide-trigger svg {
     flex: 0 0 30px !important;
