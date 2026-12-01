@@ -96,6 +96,7 @@
     "parcelas_max": 5,
     "cart_timer_enabled": true,
     "cart_timer_minutes": 15,
+    "product_show_last_badge": false,
     "sections": {
       "header": {
         "type": "header",
