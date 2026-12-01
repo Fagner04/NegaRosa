@@ -188,9 +188,6 @@
     transform: scale(1.6);
     object-position: center 20%;
   }
-  .product-gallery__main--duplicate.is-zooming img {
-    transform: scale(2.6);
-  }
 
   .product-gallery--single {
     grid-template-columns: 1fr;
@@ -214,13 +211,21 @@
     transition: transform 0.25s ease;
   }
 
-  /* Zoom na foto ao passar o mouse (desktop) — origem segue o cursor */
+  /* Lupa de zoom — somente na primeira foto (desktop) */
+  .product-zoom-lens {
+    display: none;
+    position: absolute;
+    z-index: 6;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.9);
+    box-shadow: 0 4px 22px rgba(0,0,0,0.28);
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
   @media (min-width: 768px) {
-    .product-gallery__main { cursor: zoom-in; }
-    .product-gallery__main.is-zooming img {
-      transform: scale(2);
-      transition: transform 0.12s ease-out;
-    }
+    .product-gallery__main:not(.product-gallery__main--second) { cursor: zoom-in; }
   }
 
   /* Mobile carousel — hidden on desktop */
@@ -1426,6 +1431,9 @@
               {%- endfor -%}
             </div>
           {%- endif -%}
+
+          <!-- Lupa de zoom (desktop) -->
+          <div class="product-zoom-lens" id="ProductZoomLens" aria-hidden="true"></div>
         </div>
 
         {%- if product.featured_image != blank -%}
@@ -2635,30 +2643,36 @@
 
     // Zoom da foto principal ao passar o mouse (somente desktop)
     (function initProductImageZoom(){
-      var galleries = document.querySelectorAll('.product-gallery__main');
-      if (!galleries.length) return;
+      // Lupa apenas na primeira foto; a segunda permanece sem zoom
+      var gallery = document.querySelector('.product-gallery__main:not(.product-gallery__main--second)');
+      var zoomImg = gallery ? gallery.querySelector('#ProductMainImage') : null;
+      var lens = document.getElementById('ProductZoomLens');
+      if (!gallery || !zoomImg || !lens) return;
+
       var isDesktop = window.matchMedia('(min-width: 768px)');
+      var zoomFactor = 2.5;
+      var lensSize = lens.offsetWidth || 180;
 
-      galleries.forEach(function (gallery) {
-        var zoomImg = gallery.querySelector('img');
-        if (!zoomImg) return;
+      gallery.addEventListener('mouseenter', function () {
+        if (!isDesktop.matches) return;
+        lens.style.backgroundImage = 'url("' + (zoomImg.currentSrc || zoomImg.src) + '")';
+        lens.style.display = 'block';
+      });
 
-        gallery.addEventListener('mouseenter', function () {
-          if (isDesktop.matches) gallery.classList.add('is-zooming');
-        });
+      gallery.addEventListener('mousemove', function (e) {
+        if (!isDesktop.matches) return;
+        var rect = gallery.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
 
-        gallery.addEventListener('mousemove', function (e) {
-          if (!isDesktop.matches) return;
-          var rect = gallery.getBoundingClientRect();
-          var x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-          var y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-          zoomImg.style.transformOrigin = x + '% ' + y + '%';
-        });
+        lens.style.backgroundSize = (rect.width * zoomFactor) + 'px ' + (rect.height * zoomFactor) + 'px';
+        lens.style.backgroundPosition = (-(x * zoomFactor - lensSize / 2)) + 'px ' + (-(y * zoomFactor - lensSize / 2)) + 'px';
+        lens.style.left = Math.max(0, Math.min(rect.width - lensSize, x - lensSize / 2)) + 'px';
+        lens.style.top = Math.max(0, Math.min(rect.height - lensSize, y - lensSize / 2)) + 'px';
+      });
 
-        gallery.addEventListener('mouseleave', function () {
-          gallery.classList.remove('is-zooming');
-          zoomImg.style.transformOrigin = '';
-        });
+      gallery.addEventListener('mouseleave', function () {
+        lens.style.display = 'none';
       });
     })();
 
