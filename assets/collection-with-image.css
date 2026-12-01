@@ -9,29 +9,6 @@
   overflow: hidden;
 }
 
-/* Foto dentro do painel esquerdo — modelo Imperiojaleco */
-.cwi__panel-image {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 68%;
-  object-fit: cover;
-  object-position: center bottom;
-  display: block;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: 0 0 20px 20px;
-}
-
-/* Degradê que suaviza a transição entre o fundo do painel e a foto (cor injetada no Liquid) */
-.cwi__panel-fade {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
 .cwi-section__inner {
   position: relative;
   z-index: 1;
@@ -62,7 +39,8 @@
   flex-direction: column;
   justify-content: flex-start;
   padding: 24px 20px;
-  background: transparent;
+  /* Cor e imagem de fundo vêm do Liquid (configuráveis no editor) */
+  background-color: transparent;
 }
 
 .cwi__panel-scrim {
@@ -223,7 +201,6 @@
     flex: none; width: 100%; max-width: 100%;
     min-height: 210px; border-radius: 16px 16px 0 0; padding: 16px 14px;
   }
-  .cwi__panel-image { height: 72%; border-radius: 0 0 16px 16px; }
   .cwi__title { font-size: 14px; }
   .cwi__cta { padding: 7px 14px; font-size: 12px; }
   .cwi__arrow { display: none; }

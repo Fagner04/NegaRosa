@@ -7,21 +7,10 @@
     <div class="cwi">
 
       <!-- ── Painel esquerdo: fundo sólido + foto + título/botão (modelo Imperiojaleco) ── -->
+      {%- if section.settings.image -%}
+        {%- assign panel_image_url = section.settings.image | image_url: width: 1600 -%}
+      {%- endif -%}
       <div class="cwi__panel" id="cwi-panel-{{ section.id }}">
-        {%- comment -%} Foto fica dentro do painel, na parte inferior, atrás do título/botão {%- endcomment -%}
-        {%- if section.settings.image -%}
-          <img
-            src="{{ section.settings.image | image_url: width: 800 }}"
-            alt=""
-            class="cwi__panel-image"
-            width="800"
-            height="1000"
-            loading="eager"
-            fetchpriority="high"
-          >
-          <span class="cwi__panel-fade" aria-hidden="true"></span>
-        {%- endif -%}
-
         <div class="cwi__panel-top">
           {%- if section.settings.title != blank -%}
             <h2 class="cwi__title">{{ section.settings.title | escape }}</h2>
@@ -83,10 +72,13 @@
   }
   #cwi-panel-{{ section.id }} {
     background-color: {{ section.settings.background1 | default: '#e5e4e4' }};
-  }
-  /* Degradê que integra a foto ao fundo do painel */
-  #cwi-panel-{{ section.id }} .cwi__panel-fade {
-    background: linear-gradient(to bottom, {{ section.settings.background1 | default: '#e5e4e4' }} 0%, transparent 40%);
+    {%- if panel_image_url -%}
+    /* Fundo único (sem emenda): o corte acompanha a modela do banner atual */
+    background-image: url('{{ panel_image_url }}');
+    background-repeat: no-repeat;
+    background-position: {{ section.settings.image_position | default: '0% bottom' }};
+    background-size: auto {{ section.settings.image_zoom | default: 130 }}%;
+    {%- endif -%}
   }
   /* Cor do título */
   #cwi-panel-{{ section.id }} .cwi__title {
@@ -151,7 +143,30 @@
       "type": "image_picker",
       "id": "image",
       "label": "Foto do painel",
-      "info": "Aparece dentro do painel esquerdo, atrás do título e do botão. Recomendado: imagem vertical com fundo liso."
+      "info": "Aparece como fundo do painel esquerdo, atrás do título e do botão."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Posição da foto",
+      "info": "Ajuste se a modela ficar cortada lateralmente.",
+      "options": [
+        { "value": "0% bottom", "label": "Esquerda (padrão)" },
+        { "value": "50% bottom", "label": "Centro" },
+        { "value": "100% bottom", "label": "Direita" }
+      ],
+      "default": "0% bottom"
+    },
+    {
+      "type": "range",
+      "id": "image_zoom",
+      "label": "Zoom da foto",
+      "info": "Aumenta a foto dentro do painel.",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "default": 130
     },
     {
       "type": "header",
