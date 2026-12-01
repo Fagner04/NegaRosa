@@ -367,6 +367,9 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #EAF7F0;
     font-size: 13px;
     font-weight: 700;
     color: #0E9F6E;
@@ -450,12 +453,12 @@
   }
 
   .size-button {
-    height: 38px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-sm);
+    border-radius: 999px;
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     transition: all var(--transition-fast);
@@ -734,6 +737,13 @@
     height: 54px;
     font-weight: var(--font-weight-bold);
     text-transform: uppercase;
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+  }
+  .btn-add-to-cart:hover {
+    background-color: #000000 !important;
+    color: #ffffff !important;
   }
 
   /* Bolha de aviso (ex.: estoque máximo) — não deforma o botão */
@@ -1557,7 +1567,7 @@
             {%- if pp_pix_on -%}
               <div class="pp-pix-inline">
                 <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true" style="flex-shrink:0;display:block;"><path fill="#0E9F6E" d="M242.4 292.5C247.8 287.1 257 287.1 262.5 292.5L339.5 369.5C353.7 383.7 372.6 391.5 392.6 391.5H407.7L310.6 488.6C280.3 518.1 231.1 518.1 200.8 488.6L103.3 391.2H112.6C132.7 391.2 151.5 383.4 165.7 369.2L242.4 292.5zM262.5 218.9C256.1 224.4 247.9 224.5 242.4 218.9L165.7 142.2C151.5 127.1 132.6 120.2 112.6 120.2H103.3L200.7 22.8C231.1-7.6 280.3-7.6 310.6 22.8L407.8 119.9H392.6C372.6 119.9 353.7 127.7 339.5 141.9L262.5 218.9zM112.6 142.7C126.4 142.7 139.1 148.3 149.8 158.1L226.5 234.8C233.6 241.9 242.9 245.4 252.2 245.4C261.5 245.4 270.8 241.9 277.9 234.8L354.9 157.8C364.7 148.1 378.3 142.5 392.6 142.5H430.3L488.6 200.8C518.9 231.1 518.9 280.3 488.6 310.6L430.3 368.9H392.6C378.3 368.9 364.7 363.3 354.9 353.5L277.9 276.5C264.4 262.1 240.1 262.1 226.6 276.6L149.8 353.3C139.1 363.1 126.4 368.7 112.6 368.7H81.8L22.8 310.6C-7.6 280.3-7.6 231.1 22.8 200.8L81.8 142.7H112.6z"/></svg>
-                <span><strong>{{ pp_pix_price }}</strong> no PIX ({{ pp_pix_pct }}% off)</span>
+                <span><strong>{{ pp_pix_price }}</strong> à vista no PIX ({{ pp_pix_pct }}% off)</span>
               </div>
             {%- endif -%}
           </div>
