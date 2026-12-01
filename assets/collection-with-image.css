@@ -340,6 +340,11 @@
 /* ======================================================
    RESPONSIVO
    ====================================================== */
+/* No desktop a seção é transparente — o cinza fica só no painel e no mobile */
+@media screen and (min-width: 769px) {
+  .cwi-section { background: transparent !important; }
+}
+
 @media screen and (max-width: 768px) {
   .cwi-section { padding: 0 0 20px; overflow: visible; }
   .cwi {
