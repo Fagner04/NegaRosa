@@ -1140,7 +1140,19 @@
         "type": "text",
         "id": "cart_timer_expired_text",
         "label": "Texto quando o tempo esgota",
-        "default": "Seu tempo esgotou — o carrinho foi esvaziado."
+        "default": "Seu tempo esgotou - o carrinho foi esvaziado."
+      }
+    ]
+  },
+  {
+    "name": "Produto",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "product_show_last_badge",
+        "label": "Mostrar selo de estoque baixo (última)",
+        "info": "Exibe o selo vermelho nas opções (tamanho/cor) com apenas 1 unidade em estoque.",
+        "default": true
       }
     ]
   }

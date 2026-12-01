@@ -506,6 +506,7 @@
 
   /* Selo "última" — variante com 1 unidade no estoque */
   .size-button.is-last { position: relative; }
+  {% if settings.product_show_last_badge %}
   .size-button.is-last::before {
     content: 'última';
     position: absolute;
@@ -541,6 +542,7 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     white-space: nowrap;
   }
+  {% endif %}
 
   /* Color Swatches */
   .color-swatches {
