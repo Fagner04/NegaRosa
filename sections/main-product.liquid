@@ -1071,6 +1071,31 @@
     color: var(--color-text-light, #757575);
   }
 
+  /* O snippet da tabela injeta CSS depois deste bloco — força o mesmo visual dos cards */
+  size-guide-modal .size-guide-trigger {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 62px !important;
+    padding: 8px 12px !important;
+    margin: 0 !important;
+    border: 1px solid var(--color-border, rgba(0,0,0,0.12)) !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: var(--color-text, #111) !important;
+    text-decoration: none !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+  }
+  size-guide-modal .size-guide-trigger svg {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 7px !important;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    background: #f2f2f2 !important;
+  }
+
   .size-guide-overlay {
     display: none;
     position: fixed;
