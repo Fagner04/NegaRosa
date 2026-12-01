@@ -1465,7 +1465,9 @@
         {%- if product.featured_image != blank -%}
           <div class="product-gallery__thumbs">
             {%- for image in product.images -%}
-              <button class="product-gallery__thumb{% if forloop.first %} active{% endif %}"
+              <button type="button"
+                      class="product-gallery__thumb{% if forloop.first %} active{% endif %}"
+                      data-index="{{ forloop.index0 }}"
                       data-image-url="{{ image | image_url: width: 1000 }}"
                       aria-label="Ver imagem {{ forloop.index }}">
                 <img src="{{ image | image_url: width: 200 }}"
@@ -2699,8 +2701,9 @@
     // Product Gallery Image Swap
     var mainImg = document.getElementById('ProductMainImage');
     var secondImg = document.getElementById('ProductSecondImage');
-    var thumbs = document.querySelectorAll('.product-gallery__thumb');
-    var galleryImageUrls = Array.prototype.map.call(thumbs, function (t) {
+    var thumbsWrap = document.querySelector('.product-gallery__thumbs');
+    var thumbs = thumbsWrap ? Array.prototype.slice.call(thumbsWrap.querySelectorAll('.product-gallery__thumb')) : [];
+    var galleryImageUrls = thumbs.map(function (t) {
       return t.getAttribute('data-image-url');
     });
 
@@ -2711,17 +2714,39 @@
       secondImg.setAttribute('src', galleryImageUrls[(idx + 1) % galleryImageUrls.length]);
     }
 
-    thumbs.forEach(function(thumb, index) {
-      thumb.addEventListener('click', function() {
-        thumbs.forEach(function(t) { t.classList.remove('active'); });
-        thumb.classList.add('active');
-        var newUrl = thumb.getAttribute('data-image-url');
-        if (mainImg && newUrl) {
-          mainImg.setAttribute('src', newUrl);
-          setSecondImageAfter(newUrl);
-        }
+    // Mostra a imagem clicada na PRIMEIRA foto (esquerda) e a próxima na segunda
+    function showImageAt(index) {
+      if (index < 0 || index >= galleryImageUrls.length) return;
+      var url = galleryImageUrls[index];
+      if (mainImg && url) mainImg.setAttribute('src', url);
+      if (secondImg && galleryImageUrls.length > 1) {
+        secondImg.setAttribute('src', galleryImageUrls[(index + 1) % galleryImageUrls.length]);
+      }
+      thumbs.forEach(function (t, i) { t.classList.toggle('active', i === index); });
+
+      // Mantém o carrossel mobile/dots sincronizados quando visíveis
+      var carousel = document.getElementById('ProductMobileCarousel');
+      var dotsWrap = document.getElementById('ProductMobileDots');
+      if (carousel && carousel.clientWidth > 0) {
+        carousel.scrollTo({ left: index * carousel.clientWidth, behavior: 'smooth' });
+      }
+      if (dotsWrap) {
+        var dots = dotsWrap.querySelectorAll('.product-gallery__mobile-dot');
+        dots.forEach(function (d, di) { d.classList.toggle('active', di === index); });
+      }
+    }
+
+    // Delegação no container: funciona mesmo se as miniaturas forem re-renderizadas
+    if (thumbsWrap) {
+      thumbsWrap.addEventListener('click', function (e) {
+        var target = e.target;
+        var thumb = target && target.closest ? target.closest('.product-gallery__thumb') : null;
+        if (!thumb || !thumbsWrap.contains(thumb)) return;
+        var idx = parseInt(thumb.getAttribute('data-index'), 10);
+        if (isNaN(idx)) idx = thumbs.indexOf(thumb);
+        showImageAt(idx);
       });
-    });
+    }
 
     // Zoom da foto principal ao passar o mouse (somente desktop)
     (function initProductImageZoom(){
