@@ -307,7 +307,7 @@
 .cwi__placeholder-info { padding: 12px; color: #bbb; font-size: 12px; text-align: center; }
 
 /* ======================================================
-   SETAS — sempre visíveis (modelo Imperiojaleco)
+   SETAS — aparecem só ao passar o mouse na seção
    ====================================================== */
 .cwi__arrow {
   position: absolute;
@@ -325,7 +325,16 @@
   align-items: center;
   justify-content: center;
   color: #1c1c1c;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.2s, opacity 0.2s;
+  /* escondidas por padrão */
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* aparecem quando o mouse está sobre a seção */
+.cwi:hover .cwi__arrow {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .cwi__arrow:hover {
