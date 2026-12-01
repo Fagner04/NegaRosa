@@ -445,15 +445,17 @@
     text-transform: none;
   }
 
-  /* Size Selector (Nike Style Grid) */
+  /* Size Selector (pill, modelo Imperiojaleco) */
   .size-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-2);
   }
 
   .size-button {
+    min-width: 64px;
     height: 40px;
+    padding: 0 var(--space-4);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -601,7 +603,7 @@
     position: absolute;
     inset: 0;
     border: 2px solid var(--color-border-dark);
-    border-radius: var(--border-radius-md);
+    border-radius: inherit;
     background: linear-gradient(
       to bottom right,
       transparent calc(50% - 1px),
@@ -622,7 +624,7 @@
     position: absolute;
     inset: 0;
     border: 2px solid var(--color-border-dark);
-    border-radius: var(--border-radius-sm);
+    border-radius: inherit;
     background: linear-gradient(
       to bottom right,
       transparent calc(50% - 1.5px),
@@ -1321,8 +1323,8 @@
     .option-selector__label { font-size: 12px; flex-wrap: wrap; }
 
     /* Seletores de tamanho e cor */
-    .size-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .size-button { height: 40px; font-size: 13px; }
+    .size-grid { gap: 6px; }
+    .size-button { height: 40px; font-size: 13px; min-width: 56px; padding: 0 14px; }
     .color-swatch { width: 32px; height: 32px; }
     .variant-image-swatch { width: 40px; height: 40px; }
 
@@ -1389,7 +1391,7 @@
 
   @media (max-width: 480px) {
     .product-info__title { font-size: var(--font-size-xl); }
-    .size-grid { grid-template-columns: repeat(4, 1fr); }
+    .size-grid { gap: 6px; }
     .product-trust__row { grid-template-columns: repeat(3, 1fr) !important; }
     .product-trust__item { flex-direction: column !important; text-align: center !important; }
     .pay-icon { width: 36px; height: 24px; }
