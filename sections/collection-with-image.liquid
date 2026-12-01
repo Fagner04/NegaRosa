@@ -73,14 +73,20 @@
   #cwi-section-{{ section.id }} {
     background-color: {{ section.settings.section_background | default: '#f2f2f2' }};
   }
+  #cwi-section-{{ section.id }} .cwi {
+    {%- if panel_image_url -%}
+    /* Foto cobrindo a seção inteira, de ponta a ponta (atrás do painel e dos cards) */
+    background-image: url('{{ panel_image_url }}');
+    background-repeat: no-repeat;
+    background-position: {{ section.settings.image_position | default: 'left center' }};
+    background-size: cover;
+    {%- endif -%}
+  }
   #cwi-panel-{{ section.id }} {
     background-color: {{ section.settings.background1 | default: '#e5e4e4' }};
     {%- if panel_image_url -%}
-    /* Fundo único (sem emenda): o corte acompanha a modela do banner atual */
-    background-image: url('{{ panel_image_url }}');
-    background-repeat: no-repeat;
-    background-position: {{ section.settings.image_position | default: '0% bottom' }};
-    background-size: cover;
+    /* Painel transparente para a foto aparecer por trás dele */
+    background-color: transparent;
     {%- endif -%}
   }
   /* Cor do título */
@@ -166,11 +172,11 @@
       "label": "Posição da foto",
       "info": "Ajuste se a modela ficar cortada lateralmente.",
       "options": [
-        { "value": "0% bottom", "label": "Esquerda (padrão)" },
-        { "value": "50% bottom", "label": "Centro" },
-        { "value": "100% bottom", "label": "Direita" }
+        { "value": "left center", "label": "Esquerda (padrão)" },
+        { "value": "center center", "label": "Centro" },
+        { "value": "right center", "label": "Direita" }
       ],
-      "default": "0% bottom"
+      "default": "left center"
     },
     {
       "type": "header",
