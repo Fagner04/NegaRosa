@@ -689,6 +689,15 @@
   .color-swatch.active.unavailable::after { display: none; }
   .variant-image-swatch.active.unavailable { opacity: 1; }
   .variant-image-swatch.active.unavailable::after { display: none; }
+  .option-selector[data-option-name^="cor"] .size-button.active.unavailable,
+  .option-selector[data-option-name^="color"] .size-button.active.unavailable {
+    opacity: 1;
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+  }
+  .option-selector[data-option-name^="cor"] .size-button.active.unavailable::after,
+  .option-selector[data-option-name^="color"] .size-button.active.unavailable::after { display: none; }
 
   /* Quantity and Buttons */
   .qty-selector {
@@ -3287,10 +3296,7 @@
             btn.addEventListener('click', function(e) {
               e.preventDefault();
               e.stopPropagation();
-              // Em modo block, cores esgotadas não devem ser clicáveis
-              var optionName = selector.getAttribute('data-option-name');
-              var isColor = optionName && (optionName.indexOf('cor') === 0 || optionName.indexOf('color') === 0 || optionName.indexOf('colour') === 0);
-              if (isColor && btn.classList.contains('unavailable')) return;
+              // Cores sempre clicáveis — o bloco COR permanece ativo na troca
               var allSizeBtns = selector.querySelectorAll('.size-button');
               for (var ri = 0; ri < allSizeBtns.length; ri++) {
                 allSizeBtns[ri].classList.remove('active');

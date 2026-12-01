@@ -13,7 +13,7 @@
       "type": "main-product",
       "settings": {
         "fitting_room_enabled": true,
-        "variant_selector_type": "variant_image",
+        "variant_selector_type": "block",
         "size_guide_enabled": true,
         "size_guide_show_image": true,
         "installments_enabled": true,
