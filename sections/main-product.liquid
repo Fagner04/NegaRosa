@@ -684,6 +684,12 @@
     box-shadow: 0 0 0 1px #111111;
   }
 
+  /* Cor selecionada: o bloco ativo continua destacado mesmo se a combinação estiver esgotada */
+  .color-swatch.active.unavailable { opacity: 1; }
+  .color-swatch.active.unavailable::after { display: none; }
+  .variant-image-swatch.active.unavailable { opacity: 1; }
+  .variant-image-swatch.active.unavailable::after { display: none; }
+
   /* Quantity and Buttons */
   .qty-selector {
     display: flex;
@@ -3142,6 +3148,9 @@
 
       for (var idx = 0; idx < optionSelectors.length; idx++) {
         var selector = optionSelectors[idx];
+        var optionName = selector.getAttribute('data-option-name');
+        // Bloco COR: permanece sempre visível e clicável
+        var isColor = optionName && (optionName.indexOf('cor') === 0 || optionName.indexOf('color') === 0 || optionName.indexOf('colour') === 0);
         // Reúne todos os botões clicáveis desta opção
         var allBtns = selector.querySelectorAll('.size-button, .color-swatch, .variant-image-swatch');
 
@@ -3149,24 +3158,27 @@
           var btn = allBtns[b];
           var val = btn.getAttribute('data-value');
 
-          // Verifica se existe alguma variante disponível onde esta opção
-          // tenha esse valor E as demais opções combinem com a seleção atual.
+          // Para COR basta existir a cor em alguma variante (não depende do tamanho atual),
+          // assim o cliente sempre consegue trocar a combinação.
+          // Para as demais opções exigimos que as outras combinem com a seleção atual.
           // Marca também o selo "última" quando a combinação tem 1 unidade.
           var avail = false, last = false;
           for (var vi = 0; vi < variants.length; vi++) {
             var v = variants[vi];
             if (v.options[idx] !== val) continue;
             if (!v.available) continue;
-            // Verifica as outras opções selecionadas
-            var match = true;
-            for (var oi = 0; oi < currentSelected.length; oi++) {
-              if (oi === idx) continue; // pula a opção que estamos verificando
-              if (currentSelected[oi] && v.options[oi] !== currentSelected[oi]) {
-                match = false;
-                break;
+            if (!isColor) {
+              // Verifica as outras opções selecionadas
+              var match = true;
+              for (var oi = 0; oi < currentSelected.length; oi++) {
+                if (oi === idx) continue; // pula a opção que estamos verificando
+                if (currentSelected[oi] && v.options[oi] !== currentSelected[oi]) {
+                  match = false;
+                  break;
+                }
               }
+              if (!match) continue;
             }
-            if (!match) continue;
             avail = true;
             if (v.inventory_policy !== 'continue' && v.inventory_quantity === 1) { last = true; break; }
           }
@@ -3176,28 +3188,17 @@
             btn.removeAttribute('disabled');
           } else {
             btn.classList.add('unavailable');
-            // Para cores: bloqueia completamente com disabled
+            // Cores nunca ficam bloqueadas — o bloco COR segue ativo para troca
             if (btn.classList.contains('color-swatch') || btn.classList.contains('variant-image-swatch')) {
-              btn.setAttribute('disabled', 'disabled');
+              btn.removeAttribute('disabled');
             }
           }
           btn.classList.toggle('is-last', avail && last);
         }
 
-        // Oculta a seção inteira se TODOS os botões estiverem esgotados (só para cores)
-        var optionName = selector.getAttribute('data-option-name');
-        var isColor = optionName && (optionName.indexOf('cor') === 0 || optionName.indexOf('color') === 0 || optionName.indexOf('colour') === 0);
+        // O bloco de cores nunca some da tela
         if (isColor) {
-          var allUnavailable = true;
-          for (var b2 = 0; b2 < allBtns.length; b2++) {
-            if (!allBtns[b2].classList.contains('unavailable')) {
-              allUnavailable = false;
-              break;
-            }
-          }
-          if (allBtns.length > 0) {
-            selector.style.display = allUnavailable ? 'none' : '';
-          }
+          selector.style.display = '';
         }
       }
     }
@@ -3307,8 +3308,7 @@
             btn.addEventListener('click', function(e) {
               e.preventDefault();
               e.stopPropagation();
-              // Cores esgotadas NÃO são clicáveis
-              if (btn.classList.contains('unavailable')) return;
+              // Cores sempre clicáveis — o bloco permanece ativo na troca
               var allColorBtns = selector.querySelectorAll('.color-swatch');
               for (var ri = 0; ri < allColorBtns.length; ri++) {
                 allColorBtns[ri].classList.remove('active');
@@ -3326,7 +3326,7 @@
             btn.addEventListener('click', function(e) {
               e.preventDefault();
               e.stopPropagation();
-              if (btn.classList.contains('unavailable')) return;
+              // Cores sempre clicáveis — o bloco permanece ativo na troca
               var allImgBtns = selector.querySelectorAll('.variant-image-swatch');
               for (var ri = 0; ri < allImgBtns.length; ri++) {
                 allImgBtns[ri].classList.remove('active');
