@@ -356,9 +356,32 @@
 
 
 
+      <p class="footer__developed">
+        Desenvolvido por
+        <a class="footer__developed-link" href="https://fagner-dev.vercel.app/" target="_blank" rel="noopener nofollow">Mundo.Dev</a>
+      </p>
       <p class="footer__copyright">
         © {{ 'now' | date: '%Y' }} Nega Rosa Fitness • CNPJ 68.258.945/0001-41. Todos os direitos reservados.
       </p>
+      <style>
+        .footer__developed {
+          margin: 0 0 4px;
+          font-size: var(--font-size-xs);
+          color: var(--footer-text, rgba(255, 255, 255, 0.7));
+          text-align: center;
+        }
+        .footer__developed-link {
+          color: inherit;
+          font-weight: 700;
+          text-decoration: none;
+          transition: opacity var(--transition-fast, 0.2s);
+        }
+        .footer__developed-link:hover {
+          opacity: 0.8;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      </style>
     </div>
   </div>
 </footer>
