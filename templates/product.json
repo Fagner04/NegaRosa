@@ -17,7 +17,7 @@
         "size_guide_enabled": true,
         "size_guide_show_image": true,
         "installments_enabled": true,
-        "installments_max": 5,
+        "installments_max": 6,
         "installments_no_interest": true,
         "installments_text": "ou até [parcelas]x de [valor] [juros] no cartão",
         "pix_discount_enabled": true,

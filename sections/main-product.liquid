@@ -359,9 +359,9 @@
   /* Preços estilo EmporioBody */
   .pp-price-line {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
     margin-top: var(--space-2);
   }
   .pp-price-line .product-info__price-wrapper { margin-top: 0; }
@@ -381,13 +381,10 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #EAF7F0;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     color: #0E9F6E;
-    white-space: nowrap;
+    flex-wrap: wrap;
   }
   .pp-row {
     display: flex;
@@ -410,23 +407,10 @@
   }
   .pp-flags .footer__payment-icon { line-height: 0; }
   .pp-flags .payment-flag__svg {
-    height: 18px;
+    height: 22px;
     width: auto;
     display: block;
   }
-  .pp-pix-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 8px;
-    padding: 7px 14px;
-    border: none;
-    border-radius: 999px;
-    font-size: 13px;
-    color: #111;
-    background: #fff;
-  }
-  .pp-pix-pill strong { color: #0EA5E9; font-weight: 800; }
 
   /* Form and Options */
   .product-form {
@@ -660,8 +644,8 @@
   }
 
   .variant-image-swatch {
-    width: 56px;
-    height: 56px;
+    width: 44px;
+    height: 44px;
     border-radius: 10px;
     border: 2px solid var(--color-border);
     overflow: hidden;
@@ -1070,6 +1054,15 @@
     font-weight: 500;
     color: var(--color-text-light, #757575);
   }
+  .info-action-card__price {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-light, #757575);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .info-action-card__price + .info-action-card__arrow { margin-left: 0; }
 
   /* O snippet da tabela injeta CSS depois deste bloco — força o mesmo visual dos cards */
   size-guide-modal .size-guide-trigger {
@@ -1316,8 +1309,6 @@
     .product-info__price-wrapper .price { font-size: var(--font-size-xl); }
     .product-info__price-wrapper .price--compare { font-size: var(--font-size-sm); }
     .product-info__price-wrapper .price--discount { font-size: 11px; padding: 2px 6px; }
-    .product-info__installments { font-size: 12px; }
-    .product-info__pix { font-size: 12px; flex-wrap: wrap; }
 
     /* Formulário */
     .product-form { gap: var(--space-4); padding: var(--space-4) 0; }
@@ -1624,6 +1615,9 @@
           {%- assign pp_pix_pct = section.settings.pix_discount_percent | default: 5 -%}
           {%- assign pp_pix_multiplier = 100 | minus: pp_pix_pct -%}
           {%- assign pp_pix_price = product.price | times: pp_pix_multiplier | divided_by: 100 | money -%}
+          {%- comment -%} Texto parametrizado ([valor], [desconto]) com o valor em destaque {%- endcomment -%}
+          {%- assign pp_pix_price_bold = pp_pix_price | prepend: '<strong>' | append: '</strong>' -%}
+          {%- assign pp_pix_text = section.settings.pix_discount_text | replace: '[valor]', pp_pix_price_bold | replace: '[desconto]', pp_pix_pct -%}
 
           {%- comment -%} Atacado via metafield (com ou sem o modo ativo) {%- endcomment -%}
           {%- assign wholesale_raw = product.metafields.custom.wholesale_price | default: product.metafields.custom.preco_atacado -%}
@@ -1668,7 +1662,7 @@
             {%- if pp_pix_on -%}
               <div class="pp-pix-inline">
                 <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true" style="flex-shrink:0;display:block;"><path fill="#0E9F6E" d="M242.4 292.5C247.8 287.1 257 287.1 262.5 292.5L339.5 369.5C353.7 383.7 372.6 391.5 392.6 391.5H407.7L310.6 488.6C280.3 518.1 231.1 518.1 200.8 488.6L103.3 391.2H112.6C132.7 391.2 151.5 383.4 165.7 369.2L242.4 292.5zM262.5 218.9C256.1 224.4 247.9 224.5 242.4 218.9L165.7 142.2C151.5 127.1 132.6 120.2 112.6 120.2H103.3L200.7 22.8C231.1-7.6 280.3-7.6 310.6 22.8L407.8 119.9H392.6C372.6 119.9 353.7 127.7 339.5 141.9L262.5 218.9zM112.6 142.7C126.4 142.7 139.1 148.3 149.8 158.1L226.5 234.8C233.6 241.9 242.9 245.4 252.2 245.4C261.5 245.4 270.8 241.9 277.9 234.8L354.9 157.8C364.7 148.1 378.3 142.5 392.6 142.5H430.3L488.6 200.8C518.9 231.1 518.9 280.3 488.6 310.6L430.3 368.9H392.6C378.3 368.9 364.7 363.3 354.9 353.5L277.9 276.5C264.4 262.1 240.1 262.1 226.6 276.6L149.8 353.3C139.1 363.1 126.4 368.7 112.6 368.7H81.8L22.8 310.6C-7.6 280.3-7.6 231.1 22.8 200.8L81.8 142.7H112.6z"/></svg>
-                <span><strong>{{ pp_pix_price }}</strong> à vista no PIX ({{ pp_pix_pct }}% off)</span>
+                <span data-pix-inline-text>{{ pp_pix_text }}</span>
               </div>
             {%- endif -%}
           </div>
@@ -1687,25 +1681,16 @@
           {%- if section.settings.installments_enabled -%}
             <div class="pp-row">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-              <span>{{ inst_txt }}</span>
+              <span data-installments-text>{{ inst_txt }}</span>
             </div>
           {%- endif -%}
 
           <div class="pp-flags">
-            <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true" style="flex-shrink:0;display:block;"><path fill="#0E9F6E" d="M242.4 292.5C247.8 287.1 257 287.1 262.5 292.5L339.5 369.5C353.7 383.7 372.6 391.5 392.6 391.5H407.7L310.6 488.6C280.3 518.1 231.1 518.1 200.8 488.6L103.3 391.2H112.6C132.7 391.2 151.5 383.4 165.7 369.2L242.4 292.5zM262.5 218.9C256.1 224.4 247.9 224.5 242.4 218.9L165.7 142.2C151.5 127.1 132.6 120.2 112.6 120.2H103.3L200.7 22.8C231.1-7.6 280.3-7.6 310.6 22.8L407.8 119.9H392.6C372.6 119.9 353.7 127.7 339.5 141.9L262.5 218.9zM112.6 142.7C126.4 142.7 139.1 148.3 149.8 158.1L226.5 234.8C233.6 241.9 242.9 245.4 252.2 245.4C261.5 245.4 270.8 241.9 277.9 234.8L354.9 157.8C364.7 148.1 378.3 142.5 392.6 142.5H430.3L488.6 200.8C518.9 231.1 518.9 280.3 488.6 310.6L430.3 368.9H392.6C378.3 368.9 364.7 363.3 354.9 353.5L277.9 276.5C264.4 262.1 240.1 262.1 226.6 276.6L149.8 353.3C139.1 363.1 126.4 368.7 112.6 368.7H81.8L22.8 310.6C-7.6 280.3-7.6 231.1 22.8 200.8L81.8 142.7H112.6z"/></svg>
             {% render 'payment-flag', brand: 'visa' %}
             {% render 'payment-flag', brand: 'mastercard' %}
-            {% render 'payment-flag', brand: 'amex' %}
             {% render 'payment-flag', brand: 'elo' %}
             {% render 'payment-flag', brand: 'hipercard' %}
           </div>
-
-          {%- if pp_pix_on -%}
-            <div class="pp-pix-pill">
-              <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true" style="flex-shrink:0;display:block;"><path fill="#0EA5E9" d="M242.4 292.5C247.8 287.1 257 287.1 262.5 292.5L339.5 369.5C353.7 383.7 372.6 391.5 392.6 391.5H407.7L310.6 488.6C280.3 518.1 231.1 518.1 200.8 488.6L103.3 391.2H112.6C132.7 391.2 151.5 383.4 165.7 369.2L242.4 292.5zM262.5 218.9C256.1 224.4 247.9 224.5 242.4 218.9L165.7 142.2C151.5 127.1 132.6 120.2 112.6 120.2H103.3L200.7 22.8C231.1-7.6 280.3-7.6 310.6 22.8L407.8 119.9H392.6C372.6 119.9 353.7 127.7 339.5 141.9L262.5 218.9zM112.6 142.7C126.4 142.7 139.1 148.3 149.8 158.1L226.5 234.8C233.6 241.9 242.9 245.4 252.2 245.4C261.5 245.4 270.8 241.9 277.9 234.8L354.9 157.8C364.7 148.1 378.3 142.5 392.6 142.5H430.3L488.6 200.8C518.9 231.1 518.9 280.3 488.6 310.6L430.3 368.9H392.6C378.3 368.9 364.7 363.3 354.9 353.5L277.9 276.5C264.4 262.1 240.1 262.1 226.6 276.6L149.8 353.3C139.1 363.1 126.4 368.7 112.6 368.7H81.8L22.8 310.6C-7.6 280.3-7.6 231.1 22.8 200.8L81.8 142.7H112.6z"/></svg>
-              <span>Até <strong>{{ pp_pix_pct }}% OFF</strong> no PIX</span>
-            </div>
-          {%- endif -%}
         </div>
 
         <!-- Add to Cart Form -->
@@ -1940,10 +1925,10 @@
                   <span class="info-action-card__text">
                     <span>{{ section.settings.embroidery_title | escape }}</span>
                     <span class="info-action-card__note">{{ section.settings.embroidery_note | escape }}</span>
-                    {%- if section.settings.embroidery_price_note != blank -%}
-                      <span class="info-action-card__note">{{ section.settings.embroidery_price_note | escape }}</span>
-                    {%- endif -%}
                   </span>
+                  {%- if section.settings.embroidery_price_note != blank -%}
+                    <span class="info-action-card__price">{{ section.settings.embroidery_price_note | escape }}</span>
+                  {%- endif -%}
                   <span class="info-action-card__arrow" aria-hidden="true"></span>
               {%- if section.settings.embroidery_link != blank -%}
                 </a>
@@ -2951,7 +2936,7 @@
       var priceCents = variant.price_cents || parseCents(variant.price);
       // Installments
       if (sectionSettings.installments_enabled) {
-        var instEl = document.querySelector('.product-info__installments');
+        var instEl = document.querySelector('[data-installments-text]');
         if (instEl) {
           var instCents = Math.round(priceCents / sectionSettings.installments_max);
           var jurosTxt = sectionSettings.installments_no_interest ? 'sem juros' : '';
@@ -2960,20 +2945,19 @@
             .replace('[parcelas]', sectionSettings.installments_max)
             .replace('[valor]', instVal)
             .replace('[juros]', jurosTxt);
-          instEl.textContent = instHtml;
+          instEl.innerHTML = instHtml;
         }
       }
       // PIX
       if (sectionSettings.pix_discount_enabled && sectionSettings.pix_discount_percent > 0) {
-        var pixEl = document.querySelector('.product-info__pix');
+        var pixEl = document.querySelector('[data-pix-inline-text]');
         if (pixEl) {
           var pixCents = Math.round(priceCents * (100 - sectionSettings.pix_discount_percent) / 100);
           var pixVal = fmtCents(pixCents);
           var pixHtml = sectionSettings.pix_discount_text
-            .replace('[valor]', pixVal)
+            .replace('[valor]', '<strong>' + pixVal + '</strong>')
             .replace('[desconto]', sectionSettings.pix_discount_percent);
-          var pixSpan = pixEl.querySelector('span');
-          if (pixSpan) pixSpan.textContent = pixHtml;
+          pixEl.innerHTML = pixHtml;
         }
       }
     }
