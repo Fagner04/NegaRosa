@@ -111,11 +111,12 @@
 
   /* Gallery */
   .product-gallery {
+    position: relative;
     display: grid;
-    grid-template-columns: 80px 1fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto auto;
     grid-template-areas:
-      "thumbs main"
+      "main second"
       "desc desc"
       "acc acc";
     gap: var(--space-3);
@@ -123,28 +124,32 @@
     direction: ltr;
   }
 
-  /* Thumbnails — coluna vertical à esquerda, abrange todas as linhas */
+  /* Thumbnails — pilha pequena sobre a borda direita da segunda foto */
   .product-gallery__thumbs {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    max-height: 560px;
+    max-height: calc(100% - 20px);
     overflow-y: auto;
     scrollbar-width: none;
-    grid-area: thumbs;
   }
 
   .product-gallery__thumbs::-webkit-scrollbar { display: none; }
 
   .product-gallery__thumb {
-    width: 76px;
-    height: 76px;
+    width: 48px;
+    height: 48px;
     flex-shrink: 0;
     overflow: hidden;
     background-color: var(--color-bg-secondary);
-    border-radius: var(--border-radius-md);
+    border-radius: 10px;
     cursor: pointer;
-    border: 2px solid transparent;
+    border: 2px solid rgba(255,255,255,0.9);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     transition: border-color var(--transition-fast);
   }
 
@@ -176,6 +181,8 @@
   }
 
   /* Quando o produto tem apenas 1 imagem (sem thumbnails), a foto ocupa toda a largura */
+  .product-gallery__main--second { grid-area: second; }
+
   .product-gallery--single {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -186,16 +193,25 @@
   .product-gallery--single .product-gallery__main {
     grid-area: main;
   }
+  .product-gallery--single .product-gallery__main--second,
+  .product-gallery--single .product-gallery__thumbs {
+    display: none;
+  }
 
   .product-gallery__main img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.25s ease;
   }
 
-  .product-gallery__main:hover img {
-    transform: scale(1.04);
+  /* Zoom na foto ao passar o mouse (desktop) — origem segue o cursor */
+  @media (min-width: 768px) {
+    .product-gallery__main { cursor: zoom-in; }
+    .product-gallery__main.is-zooming img {
+      transform: scale(2);
+      transition: transform 0.12s ease-out;
+    }
   }
 
   /* Mobile carousel — hidden on desktop */
@@ -207,6 +223,7 @@
       display: block;
     }
     .product-gallery__thumbs { display: none; }
+    .product-gallery__main--second { display: none; }
     .product-gallery__main {
       order: 1;
       aspect-ratio: auto;
@@ -1391,6 +1408,17 @@
           {%- endif -%}
         </div>
 
+        {%- if product.images.size > 1 -%}
+          <!-- Segunda foto grande, lado a lado (modelo Imperiojaleco) -->
+          <div class="product-gallery__main product-gallery__main--second">
+            <img id="ProductSecondImage"
+                 src="{{ product.images[1] | image_url: width: 1000 }}"
+                 alt="{{ product.title | escape }} - 2"
+                 width="1000" height="1000"
+                 loading="eager">
+          </div>
+        {%- endif -%}
+
 
         <!-- Descrição abaixo da foto principal (coluna esquerda) -->
         {%- if product.description != blank -%}
@@ -2559,17 +2587,59 @@
 
     // Product Gallery Image Swap
     var mainImg = document.getElementById('ProductMainImage');
+    var secondImg = document.getElementById('ProductSecondImage');
     var thumbs = document.querySelectorAll('.product-gallery__thumb');
-    thumbs.forEach(function(thumb) {
+    var galleryImageUrls = Array.prototype.map.call(thumbs, function (t) {
+      return t.getAttribute('data-image-url');
+    });
+
+    function setSecondImageAfter(url) {
+      if (!secondImg || galleryImageUrls.length < 2) return;
+      var idx = galleryImageUrls.indexOf(url);
+      if (idx < 0) return;
+      secondImg.setAttribute('src', galleryImageUrls[(idx + 1) % galleryImageUrls.length]);
+    }
+
+    thumbs.forEach(function(thumb, index) {
       thumb.addEventListener('click', function() {
         thumbs.forEach(function(t) { t.classList.remove('active'); });
         thumb.classList.add('active');
         var newUrl = thumb.getAttribute('data-image-url');
         if (mainImg && newUrl) {
           mainImg.setAttribute('src', newUrl);
+          setSecondImageAfter(newUrl);
         }
       });
     });
+
+    // Zoom da foto principal ao passar o mouse (somente desktop)
+    (function initProductImageZoom(){
+      var galleries = document.querySelectorAll('.product-gallery__main');
+      if (!galleries.length) return;
+      var isDesktop = window.matchMedia('(min-width: 768px)');
+
+      galleries.forEach(function (gallery) {
+        var zoomImg = gallery.querySelector('img');
+        if (!zoomImg) return;
+
+        gallery.addEventListener('mouseenter', function () {
+          if (isDesktop.matches) gallery.classList.add('is-zooming');
+        });
+
+        gallery.addEventListener('mousemove', function (e) {
+          if (!isDesktop.matches) return;
+          var rect = gallery.getBoundingClientRect();
+          var x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+          var y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+          zoomImg.style.transformOrigin = x + '% ' + y + '%';
+        });
+
+        gallery.addEventListener('mouseleave', function () {
+          gallery.classList.remove('is-zooming');
+          zoomImg.style.transformOrigin = '';
+        });
+      });
+    })();
 
     // Accordions
     var accordionItems = document.querySelectorAll('.product-details__item');
@@ -2613,7 +2683,10 @@
     function updateGallery(imageUrl) {
       if (!imageUrl) return;
       var main = document.getElementById('ProductMainImage');
-      if (main && main.getAttribute('src') !== imageUrl) main.setAttribute('src', imageUrl);
+      if (main && main.getAttribute('src') !== imageUrl) {
+        main.setAttribute('src', imageUrl);
+        setSecondImageAfter(imageUrl);
+      }
       var thumbs = document.querySelectorAll('.product-gallery__thumb');
       thumbs.forEach(function (t) {
         t.classList.toggle('active', t.getAttribute('data-image-url') === imageUrl);
