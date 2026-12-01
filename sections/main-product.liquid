@@ -183,6 +183,15 @@
   /* Quando o produto tem apenas 1 imagem (sem thumbnails), a foto ocupa toda a largura */
   .product-gallery__main--second { grid-area: second; }
 
+  /* Produto com uma foto só: segundo painel mostra um close da mesma imagem */
+  .product-gallery__main--duplicate img {
+    transform: scale(1.6);
+    object-position: center 20%;
+  }
+  .product-gallery__main--duplicate.is-zooming img {
+    transform: scale(2.6);
+  }
+
   .product-gallery--single {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -1363,10 +1372,10 @@
     <div class="product-container">
       
       <!-- Left: Media Gallery -->
-      <div class="product-gallery reveal-left{% if product.images.size <= 1 %} product-gallery--single{% endif %}">
+      <div class="product-gallery reveal-left{% if product.featured_image == blank %} product-gallery--single{% endif %}">
 
         <!-- Thumbnails (coluna vertical à esquerda) -->
-        {%- if product.images.size > 1 -%}
+        {%- if product.featured_image != blank -%}
           <div class="product-gallery__thumbs">
             {%- for image in product.images -%}
               <button class="product-gallery__thumb{% if forloop.first %} active{% endif %}"
@@ -1419,11 +1428,12 @@
           {%- endif -%}
         </div>
 
-        {%- if product.images.size > 1 -%}
+        {%- if product.featured_image != blank -%}
+          {%- assign second_image = product.images[1] | default: product.featured_image -%}
           <!-- Segunda foto grande, lado a lado (modelo Imperiojaleco) -->
-          <div class="product-gallery__main product-gallery__main--second">
+          <div class="product-gallery__main product-gallery__main--second{% if product.images.size <= 1 %} product-gallery__main--duplicate{% endif %}">
             <img id="ProductSecondImage"
-                 src="{{ product.images[1] | image_url: width: 1000 }}"
+                 src="{{ second_image | image_url: width: 1000 }}"
                  alt="{{ product.title | escape }} - 2"
                  width="1000" height="1000"
                  loading="eager">
