@@ -660,9 +660,9 @@
   }
 
   .variant-image-swatch {
-    width: 44px;
-    height: 44px;
-    border-radius: var(--border-radius-md);
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
     border: 2px solid var(--color-border);
     overflow: hidden;
     cursor: pointer;
@@ -696,8 +696,8 @@
   }
 
   .variant-image-swatch.active {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 1px var(--color-primary);
+    border-color: #111111;
+    box-shadow: 0 0 0 1px #111111;
   }
 
   /* Quantity and Buttons */
@@ -1012,6 +1012,63 @@
 
   .size-guide-trigger:hover {
     color: var(--color-text);
+  }
+
+  /* Cards de ações ao lado do formulário (modelo Imperiojaleco) */
+  .product-info__action-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: var(--space-2) 0;
+  }
+  .product-info__action-cards > * { flex: 1 1 220px; }
+
+  .size-guide-trigger,
+  .info-action-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 62px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border, rgba(0,0,0,0.12));
+    border-radius: 12px;
+    background: #fff;
+    color: var(--color-text, #111);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .size-guide-trigger::after,
+  .info-action-card__arrow {
+    content: '›';
+    margin-left: auto;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--color-text-light, #757575);
+  }
+  .size-guide-trigger svg,
+  .info-action-card__icon {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #f2f2f2;
+  }
+  .info-action-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .info-action-card__note {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-text-light, #757575);
   }
 
   .size-guide-overlay {
@@ -1779,6 +1836,7 @@
                   {%- comment -%} Imagem da variante — apenas para opção de Cor {%- endcomment -%}
                   <div class="variant-image-swatches">
                     {%- for value in option.values -%}
+                      {%- assign value_idx = forloop.index0 -%}
                       {%- liquid
                         assign variant_img = nil
                         for variant in product.variants
@@ -1789,6 +1847,9 @@
                             endif
                           endif
                         endfor
+                        if variant_img == blank
+                          assign variant_img = product.images[value_idx] | default: product.featured_image
+                        endif
                       -%}
                       <button type="button"
                               class="variant-image-swatch{% if option.selected_value == value %} active{% endif %}"
@@ -1837,10 +1898,35 @@
             {%- endfor -%}
           {%- endif -%}
 
-          <!-- Size Guide (acima da quantidade) -->
-          {%- if section.settings.size_guide_enabled -%}
-            {%- render 'size-guide-modal', product: product -%}
-          {%- endif -%}
+          <!-- Cards de ações: tabela de medidas + personalização -->
+          <div class="product-info__action-cards">
+            {%- if section.settings.size_guide_enabled -%}
+              {%- render 'size-guide-modal', product: product -%}
+            {%- endif -%}
+            {%- if section.settings.embroidery_enabled -%}
+              {%- if section.settings.embroidery_link != blank -%}
+                <a class="info-action-card" href="{{ section.settings.embroidery_link }}" target="_blank" rel="noopener">
+              {%- else -%}
+                <span class="info-action-card">
+              {%- endif -%}
+                  <span class="info-action-card__icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  </span>
+                  <span class="info-action-card__text">
+                    <span>{{ section.settings.embroidery_title | escape }}</span>
+                    <span class="info-action-card__note">{{ section.settings.embroidery_note | escape }}</span>
+                    {%- if section.settings.embroidery_price_note != blank -%}
+                      <span class="info-action-card__note">{{ section.settings.embroidery_price_note | escape }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span class="info-action-card__arrow" aria-hidden="true"></span>
+              {%- if section.settings.embroidery_link != blank -%}
+                </a>
+              {%- else -%}
+                </span>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
 
           <!-- Quantity + Buy (lado a lado no desktop) -->
           <div class="buy-row">
@@ -3344,6 +3430,40 @@
       "id": "size_guide_enabled",
       "label": "Mostrar tabela de medidas",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Personalizar com bordado"
+    },
+    {
+      "type": "checkbox",
+      "id": "embroidery_enabled",
+      "label": "Mostrar card de bordado",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "embroidery_title",
+      "label": "Título",
+      "default": "Personalizar com bordado"
+    },
+    {
+      "type": "text",
+      "id": "embroidery_note",
+      "label": "Texto secundário",
+      "default": "Nome e logo bordados na peça"
+    },
+    {
+      "type": "text",
+      "id": "embroidery_price_note",
+      "label": "Preço",
+      "default": "a partir de R$ 25,00"
+    },
+    {
+      "type": "url",
+      "id": "embroidery_link",
+      "label": "Link do card",
+      "info": "Se vazio, o card aparece sem link."
     },
     {
       "type": "checkbox",
