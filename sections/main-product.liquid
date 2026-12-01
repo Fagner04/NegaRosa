@@ -1013,11 +1013,10 @@
     color: var(--color-text);
   }
 
-  /* Cards de ações ao lado do formulário (modelo Imperiojaleco) */
+  /* Card de ações ao lado do formulário (modelo Imperiojaleco) */
   .product-info__action-cards {
     display: grid;
-    grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
-    align-items: stretch;
+    grid-template-columns: minmax(0, 0.4fr);
     gap: 8px;
     margin: var(--space-2) 0;
   }
@@ -1026,8 +1025,7 @@
     .product-info__action-cards { grid-template-columns: 1fr; }
   }
 
-  .size-guide-trigger,
-  .info-action-card {
+  .size-guide-trigger {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1045,16 +1043,14 @@
     text-align: left;
     cursor: pointer;
   }
-  .size-guide-trigger::after,
-  .info-action-card__arrow {
+  .size-guide-trigger::after {
     content: '›';
     margin-left: auto;
     font-size: 18px;
     font-weight: 400;
     color: #a6a6a6;
   }
-  .size-guide-trigger svg,
-  .info-action-card__icon {
+  .size-guide-trigger svg {
     flex: 0 0 30px;
     width: 30px;
     height: 30px;
@@ -1064,110 +1060,6 @@
     background: #111111;
     color: #ffffff;
   }
-  .info-action-card__icon svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    color: #ffffff;
-  }
-  .info-action-card__text {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-  .info-action-card__title {
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.25;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .info-action-card__note-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 6px;
-    min-width: 0;
-  }
-  .info-action-card__note {
-    flex: 0 1 auto;
-    min-width: 0;
-    font-size: 11px;
-    line-height: 1.3;
-    font-weight: 500;
-    color: var(--color-text-light, #757575);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .info-action-card__price {
-    flex: 0 0 auto;
-    margin-left: auto;
-    font-size: 11px;
-    line-height: 1.3;
-    font-weight: 600;
-    color: #595959;
-    white-space: nowrap;
-    text-align: right;
-  }
-
-  /* Painel de personalização — opções de bordado (modelo Imperiojaleco) */
-  .emb-panel {
-    margin: 10px 0 0;
-    padding: 12px;
-    border: 1px solid #e5e5e5;
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    font-size: 12px;
-    color: var(--color-text, #111);
-  }
-  .emb-panel[hidden] { display: none; }
-  .emb-panel__title {
-    margin: 0 0 10px;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .emb-options { display: flex; flex-direction: column; gap: 8px; }
-  .emb-option {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .emb-option input {
-    flex: 0 0 auto;
-    width: 15px;
-    height: 15px;
-    margin: 0;
-    accent-color: #111;
-  }
-  .emb-option__price {
-    margin-left: auto;
-    font-size: 11px;
-    font-weight: 700;
-    color: #0e9f6e;
-    white-space: nowrap;
-  }
-  .emb-field { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
-  .emb-field__label { font-size: 11px; font-weight: 500; color: var(--color-text-light, #757575); }
-  .emb-field__input {
-    height: 38px;
-    padding: 0 10px;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    background: #fff;
-    font-size: 12px;
-    color: #111;
-  }
-  .emb-field__input:focus { outline: none; border-color: #111; }
-  .emb-panel__note { margin: 10px 0 0; font-size: 10px; color: var(--color-text-light, #757575); }
 
   /* O snippet da tabela injeta CSS depois deste bloco — força o mesmo visual dos cards */
   size-guide-modal .size-guide-trigger {
@@ -2015,92 +1907,12 @@
             {%- endfor -%}
           {%- endif -%}
 
-          <!-- Cards de ações: tabela de medidas + personalização -->
-          {%- liquid
-            assign emb_options_on = false
-            if section.settings.embroidery_enabled and section.settings.embroidery_link == blank and section.settings.embroidery_options_enabled
-              assign emb_options_on = true
-            endif
-          -%}
+          <!-- Card de ações: tabela de medidas -->
           <div class="product-info__action-cards">
             {%- if section.settings.size_guide_enabled -%}
               {%- render 'size-guide-modal', product: product -%}
             {%- endif -%}
-            {%- if section.settings.embroidery_enabled -%}
-              {%- if section.settings.embroidery_link != blank -%}
-                <a class="info-action-card" href="{{ section.settings.embroidery_link }}" target="_blank" rel="noopener">
-              {%- elsif emb_options_on -%}
-                <span class="info-action-card" id="EmbToggle" data-emb-toggle role="button" tabindex="0" aria-expanded="false">
-              {%- else -%}
-                <span class="info-action-card">
-              {%- endif -%}
-                  <span class="info-action-card__icon">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                  </span>
-                  <span class="info-action-card__text">
-                    <span class="info-action-card__title">{{ section.settings.embroidery_title | escape }}</span>
-                    <span class="info-action-card__note-row">
-                      <span class="info-action-card__note">{{ section.settings.embroidery_note | escape }}</span>
-                      {%- if section.settings.embroidery_price_note != blank -%}
-                        <span class="info-action-card__price">{{ section.settings.embroidery_price_note | escape }}</span>
-                      {%- endif -%}
-                    </span>
-                  </span>
-                  <span class="info-action-card__arrow" aria-hidden="true"></span>
-              {%- if section.settings.embroidery_link != blank -%}
-                </a>
-              {%- else -%}
-                </span>
-              {%- endif -%}
-            {%- endif -%}
           </div>
-
-          <!-- Painel de personalização (copiado do modelo Imperiojaleco) -->
-          {%- if emb_options_on -%}
-            {%- assign emb_lines = section.settings.embroidery_options | newline_to_br | split: '<br />' -%}
-            {%- assign emb_map_lines = section.settings.embroidery_variant_map | newline_to_br | split: '<br />' -%}
-            <div class="emb-panel" id="EmbPanel" hidden>
-              <p class="emb-panel__title">Deseja personalizar?</p>
-              <div class="emb-options">
-                {%- for line in emb_lines -%}
-                  {%- assign parts = line | strip | split: '|' -%}
-                  {%- assign emb_name = parts[0] | strip -%}
-                  {%- assign emb_price = parts[1] | strip | default: '0' -%}
-                  {%- assign emb_price_num = emb_price | times: 1.0 -%}
-                  {%- if emb_name != blank -%}
-                    <label class="emb-option">
-                      <input type="radio" name="properties[Personalização]" value="{{ emb_name | escape }}"{% if forloop.first %} checked{% endif %}>
-                      <span class="emb-option__label">{{ emb_name | escape }}</span>
-                      {%- if emb_price_num > 0 -%}
-                        <span class="emb-option__price">+ {{ emb_price_num | money }}</span>
-                      {%- endif -%}
-                    </label>
-                  {%- endif -%}
-                {%- endfor -%}
-              </div>
-              <label class="emb-field">
-                <span class="emb-field__label">{{ section.settings.embroidery_fields_label | escape }}</span>
-                <input type="text" class="emb-field__input" name="properties[Nome e profissão]" placeholder="Ex.: Maria Souza | Enfermagem" autocomplete="off">
-              </label>
-              <p class="emb-panel__note">As opções e valores são informados com o atendimento e registrados junto ao pedido.</p>
-              {%- assign emb_entries = '' -%}
-              {%- for line in emb_map_lines -%}
-                {%- assign parts = line | strip | split: '|' -%}
-                {%- assign emb_name = parts[0] | strip -%}
-                {%- assign emb_vid = parts[1] | strip | times: 1 -%}
-                {%- if emb_name != blank and emb_vid > 0 -%}
-                  {%- capture emb_entry -%}{ "option": {{ emb_name | json }}, "variant_id": {{ emb_vid }} }{%- endcapture -%}
-                  {%- if emb_entries == '' -%}
-                    {%- assign emb_entries = emb_entry -%}
-                  {%- else -%}
-                    {%- assign emb_entries = emb_entries | append: ',' | append: emb_entry -%}
-                  {%- endif -%}
-                {%- endif -%}
-              {%- endfor -%}
-              <script type="application/json" id="EmbVariantMap">[{{ emb_entries }}]</script>
-              <input type="hidden" id="EmbVariantId" value="">
-            </div>
-          {%- endif -%}
 
           <!-- Quantity + Buy (lado a lado no desktop) -->
           <div class="buy-row">
@@ -3077,48 +2889,6 @@
       clampQty();
     }
 
-    // Personalização com bordado — abre o painel do card e resolve o variant ID do adicional
-    (function initEmbroidery(){
-      var toggle = document.getElementById('EmbToggle');
-      var panel = document.getElementById('EmbPanel');
-      if (!toggle || !panel) return;
-
-      function setPanel(open) {
-        if (open) {
-          panel.removeAttribute('hidden');
-          toggle.setAttribute('aria-expanded', 'true');
-        } else {
-          panel.setAttribute('hidden', '');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
-      }
-      toggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        setPanel(panel.hasAttribute('hidden'));
-      });
-      toggle.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle.click(); }
-      });
-
-      var mapEl = document.getElementById('EmbVariantMap');
-      var embMap = [];
-      try { if (mapEl) embMap = JSON.parse(mapEl.textContent || '[]'); } catch (err) { embMap = []; }
-      var vidInput = document.getElementById('EmbVariantId');
-
-      function syncEmbVariant() {
-        if (!vidInput) return;
-        var checked = panel.querySelector('input[name="properties[Personalização]"]:checked');
-        var value = checked ? checked.value : '';
-        var found = '';
-        for (var i = 0; i < embMap.length; i++) {
-          if (embMap[i].option === value) { found = String(embMap[i].variant_id); break; }
-        }
-        vidInput.value = found;
-      }
-      panel.addEventListener('change', syncEmbVariant);
-      syncEmbVariant();
-    })();
-
     // Section settings para cálculos no JS
     var sectionSettings = {
       installments_enabled: {{ section.settings.installments_enabled | json }},
@@ -3260,26 +3030,6 @@
               return;
             }
             addBtn.textContent = 'Adicionado ✓';
-            // Personalização: adiciona o bordado como item extra (se houver variant ID configurado)
-            var embVidInput = document.getElementById('EmbVariantId');
-            if (embVidInput && embVidInput.value) {
-              var embVid = parseInt(embVidInput.value, 10);
-              var embQty = qtyInput ? (parseInt(qtyInput.value, 10) || 1) : 1;
-              if (embVid > 0) {
-                fetch('/cart/add.js', {
-                  method: 'POST',
-                  headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ items: [{ id: embVid, quantity: embQty }] })
-                }).then(function () { return fetch('/cart.js'); })
-                  .then(function (r) { return r.json(); })
-                  .then(function (cart) {
-                    document.querySelectorAll('.header__cart-count').forEach(function (el) {
-                      el.textContent = cart.item_count;
-                      el.style.display = cart.item_count > 0 ? 'flex' : 'none';
-                    });
-                  }).catch(function () {});
-              }
-            }
             // Atualiza contador do carrinho no header
             fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
               document.querySelectorAll('.header__cart-count').forEach(function (el) {
@@ -3656,69 +3406,6 @@
       "id": "size_guide_enabled",
       "label": "Mostrar tabela de medidas",
       "default": true
-    },
-    {
-      "type": "header",
-      "content": "Personalizar com bordado"
-    },
-    {
-      "type": "checkbox",
-      "id": "embroidery_enabled",
-      "label": "Mostrar card de bordado",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "embroidery_title",
-      "label": "Título",
-      "default": "Personalizar com bordado"
-    },
-    {
-      "type": "text",
-      "id": "embroidery_note",
-      "label": "Texto secundário",
-      "default": "Nome e logo bordados na peça"
-    },
-    {
-      "type": "text",
-      "id": "embroidery_price_note",
-      "label": "Preço",
-      "default": "a partir de R$ 25,00"
-    },
-    {
-      "type": "url",
-      "id": "embroidery_link",
-      "label": "Link do card",
-      "info": "Se vazio, o card abre as opções de personalização abaixo."
-    },
-    {
-      "type": "header",
-      "content": "Opções de personalização"
-    },
-    {
-      "type": "checkbox",
-      "id": "embroidery_options_enabled",
-      "label": "Mostrar opções de personalização",
-      "default": true
-    },
-    {
-      "type": "textarea",
-      "id": "embroidery_options",
-      "label": "Opções de bordado",
-      "info": "Uma por linha no formato Nome|Valor (ex.: Bordado nome de profissão|40). Use Não|0 para a opção sem personalização.",
-      "default": "Não|0\nBordado nome de profissão|40\nBordado logo ou brasão|50\nBordado brasão|60\nBordado logo + nome e profissão|80"
-    },
-    {
-      "type": "text",
-      "id": "embroidery_fields_label",
-      "label": "Rótulo do campo de texto",
-      "default": "Nome e profissão para o bordado"
-    },
-    {
-      "type": "textarea",
-      "id": "embroidery_variant_map",
-      "label": "Variant ID por opção (opcional)",
-      "info": "Uma por linha no formato Nome|variant_id. Preencha para que o valor do bordado entre na sacola como item extra."
     },
     {
       "type": "checkbox",
