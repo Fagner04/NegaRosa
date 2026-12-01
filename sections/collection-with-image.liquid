@@ -37,6 +37,9 @@
           {%- unless collection.empty? -%}
             {%- for product in collection.products limit: section.settings.products_count -%}
               <div class="cwi__item">
+                {%- if section.settings.card_badge_text != blank -%}
+                  <span class="cwi__novo-badge">{{ section.settings.card_badge_text | escape }}</span>
+                {%- endif -%}
                 {%- render 'product-card', product: product -%}
               </div>
             {%- endfor -%}
@@ -121,6 +124,17 @@
       "max": 48,
       "step": 4,
       "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "text",
+      "id": "card_badge_text",
+      "label": "Selo no card",
+      "info": "Texto do selo no canto superior esquerdo. Deixe vazio para ocultar.",
+      "default": "NOVO"
     },
     {
       "type": "header",

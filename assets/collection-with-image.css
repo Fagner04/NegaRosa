@@ -114,40 +114,191 @@
   scroll-snap-align: start;
 }
 
-/* Cards brancos flutuando sobre o fundo — altura maior */
+/* ======================================================
+   CARDS — modelo Imperiojaleco: foto inteira + texto sobreposto
+   ====================================================== */
+.cwi__item {
+  position: relative;
+}
+
 .cwi__item .product-card {
+  display: block !important;
   width: 100% !important;
-  background: #ffffff !important;
+  aspect-ratio: 0.62 !important;
+  min-height: 320px !important;
+  background: #1c1c1c !important;
+  border: none !important;
   border-radius: 20px !important;
   overflow: hidden !important;
   box-shadow: 0 4px 20px rgba(0,0,0,0.12) !important;
 }
 
-/* Padding na área da imagem — cria borda branca ao redor da foto */
+/* Foto preenche o card inteiro */
 .cwi__item .product-card__image-outer {
-  padding: 10px !important;
+  position: absolute !important;
+  inset: 0 !important;
+  padding: 0 !important;
 }
 
-.cwi__item .product-card__image-wrapper {
-  aspect-ratio: 1 / 1 !important;
+.cwi__item .product-card__image-wrapper,
+.cwi__item .product-card__image-wrapper a {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
   min-height: 0 !important;
-  border-radius: 14px !important;
-  overflow: hidden !important;
+  border-radius: 20px !important;
 }
 
+.cwi__item .product-card__image {
+  object-position: center top !important;
+}
+
+/* Selo "NOVO" (texto configurável no editor) */
+.cwi__novo-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 6;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #111111;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Selos padrão do card ficam ocultos neste estilo */
+.cwi__item .product-card__badges,
+.cwi__item .product-card__wishlist {
+  display: none !important;
+}
+
+/* Bloco de informações sobreposto na parte inferior da foto */
 .cwi__item .product-card__info {
-  background: #ffffff !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  margin: 0 !important;
+  padding: 56px 12px 12px !important;
+  background: linear-gradient(to top, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.78) 48%, rgba(0,0,0,0) 100%) !important;
+  border-radius: 0 0 20px 20px !important;
+  color: #ffffff !important;
+  z-index: 4;
 }
 
-/* Tipografia dos cards igual ao modelo: título e preço compactos */
+/* Remove a "alcinha" cinza do info dos outros cards */
+.cwi__item .product-card__info::before {
+  display: none !important;
+}
+
+.cwi__item .product-card__subtitle {
+  display: none !important;
+}
+
 .cwi__item .product-card__title,
-.cwi__item .product-card__price-current,
-.cwi__item .product-card__price-dash {
-  font-size: 16px !important;
+.cwi__item .product-card__title a {
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
 }
 
-.cwi__item .product-card__title {
-  font-weight: 700 !important;
+.cwi__item .product-card__title a:hover {
+  color: #ffffff !important;
+}
+
+.cwi__item .product-card__sizes { margin-top: 6px; gap: 4px; }
+
+.cwi__item .product-card__size {
+  min-width: 22px;
+  height: 22px;
+  font-size: 10px;
+  background: rgba(255,255,255,0.14) !important;
+  border-color: rgba(255,255,255,0.55) !important;
+  color: #ffffff !important;
+}
+
+.cwi__item .product-card__price { margin-top: 6px; gap: 2px; }
+.cwi__item .product-card__price-label {
+  color: rgba(255,255,255,0.7) !important;
+  font-size: 9px !important;
+}
+
+.cwi__item .product-card__price-current,
+.cwi__item .product-card__price-sale,
+.cwi__item .product-card__price-dash,
+.cwi__item .product-card__price-col--atacado .product-card__price-current {
+  color: #ffffff !important;
+  font-size: 14px !important;
+}
+
+.cwi__item .product-card__price-compare {
+  color: rgba(255,255,255,0.6) !important;
+  font-size: 10px !important;
+}
+.cwi__item .product-card__price-col--atacado { border-left-color: rgba(255,255,255,0.25) !important; }
+
+.cwi__item .product-card__pix {
+  color: #00e6a8 !important;
+  font-size: 11px !important;
+}
+
+.cwi__item .product-card__installments {
+  color: #ffffff !important;
+  font-size: 10px !important;
+  padding-right: 34px !important;
+}
+
+.cwi__item .product-card__installments em { color: rgba(255,255,255,0.75) !important; }
+.cwi__item .product-card__installments svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: #00e6a8 !important;
+  background: rgba(0,230,168,0.16) !important;
+}
+
+/* Botão preto circular de adicionar (ícone de sacola) */
+.cwi__item .product-card__quick-add {
+  position: absolute !important;
+  left: auto !important;
+  right: 13px !important;
+  bottom: 13px !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #111111 !important;
+  color: #ffffff !important;
+  font-size: 0 !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 6;
+}
+
+.cwi__item .product-card__quick-add::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Placeholder */
@@ -220,7 +371,6 @@
     max-width: 280px;
     scroll-snap-align: start;
   }
-  .cwi__item .product-card__image-wrapper { min-height: 240px !important; }
 }
 
 @media screen and (min-width: 641px) and (max-width: 999px) {
@@ -230,7 +380,7 @@
 
 @media screen and (min-width: 1000px) {
   .cwi__panel { flex: 0 0 248px; max-width: 262px; padding: 28px 24px; }
-  .cwi__title { font-size: 22px; }
+  .cwi__title { font-size: 20px; }
   .cwi__item { width: 240px; }
   .cwi__track { padding: 16px 52px 16px 8px; }
 }
