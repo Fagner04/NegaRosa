@@ -124,38 +124,46 @@
     direction: ltr;
   }
 
-  /* Thumbnails — pilha pequena sobre a borda direita da segunda foto */
+  /* Thumbnails sobrepostos dentro da segunda foto (padrão Myrian Gimenes) */
   .product-gallery__thumbs {
     position: absolute;
-    right: 10px;
-    top: 10px;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
     z-index: 5;
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
-    max-height: calc(100% - 20px);
+    gap: 6px;
+    max-height: calc(100% - 24px);
     overflow-y: auto;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .78);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .14);
     scrollbar-width: none;
   }
 
   .product-gallery__thumbs::-webkit-scrollbar { display: none; }
 
   .product-gallery__thumb {
-    width: 58px;
-    height: 58px;
+    width: 44px;
+    height: 56px;
     flex-shrink: 0;
     overflow: hidden;
-    background-color: var(--color-bg-secondary);
-    border-radius: 10px;
+    background-color: transparent;
+    border-radius: var(--border-radius-md);
     cursor: pointer;
-    border: 2px solid rgba(255,255,255,0.9);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-    transition: border-color var(--transition-fast);
+    border: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .28);
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
   }
 
   .product-gallery__thumb.active,
   .product-gallery__thumb:hover {
-    border-color: var(--color-primary);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .42);
+    transform: translateY(-2px);
   }
 
   .product-gallery__thumb img {
@@ -1461,24 +1469,6 @@
       <!-- Left: Media Gallery -->
       <div class="product-gallery reveal-left{% if product.featured_image == blank %} product-gallery--single{% endif %}">
 
-        <!-- Thumbnails (coluna vertical à esquerda) -->
-        {%- if product.featured_image != blank -%}
-          <div class="product-gallery__thumbs">
-            {%- for image in product.images -%}
-              <button type="button"
-                      class="product-gallery__thumb{% if forloop.first %} active{% endif %}"
-                      data-index="{{ forloop.index0 }}"
-                      data-image-url="{{ image | image_url: width: 1000 }}"
-                      aria-label="Ver imagem {{ forloop.index }}">
-                <img src="{{ image | image_url: width: 200 }}"
-                     alt="{{ product.title | escape }} - {{ forloop.index }}"
-                     width="76" height="76"
-                     loading="lazy">
-              </button>
-            {%- endfor -%}
-          </div>
-        {%- endif -%}
-
         <!-- Foto principal -->
         <div class="product-gallery__main{% if product.images.size > 1 %} product-gallery__main--has-carousel{% endif %}">
           {%- if product.featured_image != blank -%}
@@ -1529,6 +1519,22 @@
                  alt="{{ product.title | escape }} - 2"
                  width="1000" height="1000"
                  loading="eager">
+
+            <!-- Trilha de miniaturas sobre a segunda foto -->
+            <div class="product-gallery__thumbs">
+              {%- for image in product.images -%}
+                <button type="button"
+                        class="product-gallery__thumb{% if forloop.first %} active{% endif %}"
+                        data-index="{{ forloop.index0 }}"
+                        data-image-url="{{ image | image_url: width: 1000 }}"
+                        aria-label="Ver imagem {{ forloop.index }}">
+                  <img src="{{ image | image_url: width: 200 }}"
+                       alt="{{ product.title | escape }} - {{ forloop.index }}"
+                       width="44" height="56"
+                       loading="lazy">
+                </button>
+              {%- endfor -%}
+            </div>
           </div>
         {%- endif -%}
 
