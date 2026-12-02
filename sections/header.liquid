@@ -81,6 +81,7 @@
 
               {%- if link.links.size > 0 -%}
                 <div class="mega-menu">
+                  <div class="mega-menu__heading">{{ link.title }}</div>
                   <div class="mega-menu__container">
                     {%- for child_link in link.links -%}
                       <div class="mega-menu__column">
