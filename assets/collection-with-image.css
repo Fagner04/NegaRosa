@@ -365,8 +365,9 @@
   }
   .cwi__panel {
     flex: none; width: 100%; max-width: 100%;
-    min-height: 210px; border-radius: 16px 16px 0 0; padding: 16px 14px;
+    min-height: 120px; border-radius: 16px 16px 0 0; padding: 16px 14px;
   }
+  .cwi__title { font-size: 14px; }
   .cwi__cta { padding: 7px 14px; font-size: 12px; }
   .cwi__arrow { display: none; }
   /* Gutter à direita: o card não fica colado na borda da tela no mobile */
@@ -376,7 +377,10 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: 12px;
-    padding: 12px 16px 24px;
+    /* Recuo maior à esquerda para o primeiro card não ficar colado na tela */
+    padding: 12px var(--space-4) 24px var(--space-6);
+    /* Mantém o mesmo respiro quando o carrossel "snap" em outros cards */
+    scroll-padding-left: var(--space-6);
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
