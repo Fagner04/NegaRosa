@@ -332,76 +332,96 @@
   }
 
   .product-info__title {
-    font-family: 'Lexend Exa', 'Lexend', sans-serif;
-    font-size: 30px;
+    font-size: clamp(24px, 2.2vw, 30px);
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    line-height: 1.22;
+    letter-spacing: -.025em;
     text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--color-text, #111);
+    margin: 0;
+    overflow-wrap: break-word;
   }
 
   .product-info__price-wrapper {
-    margin-top: var(--space-2);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid rgba(0, 0, 0, .07);
+  }
+
+  /* Preço, riscado e selo de desconto alinhados na mesma linha */
+  .product-info__price-wrapper .price-wrapper {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
   }
 
   .product-info__price-wrapper .price {
+    color: #111;
     font-size: var(--font-size-2xl);
     font-weight: var(--font-weight-bold);
   }
 
   .product-info__price-wrapper .price--compare {
-    font-size: var(--font-size-md);
-    color: var(--color-text-light);
+    font-size: 14px;
+    color: #8A8A8A;
     text-decoration: line-through;
-    margin-left: var(--space-2);
+    font-variant-numeric: tabular-nums;
   }
 
   .product-info__price-wrapper .price--discount {
-    font-size: var(--font-size-sm);
-    background-color: var(--color-accent);
-    color: var(--color-text-inverse);
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--border-radius-sm);
-    font-weight: var(--font-weight-bold);
-    margin-left: var(--space-2);
+    align-self: center;
+    font-size: 7px;
+    background: transparent;
+    color: #111;
+    border: 1px solid #111;
+    padding: 0 4px;
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    line-height: 1.1;
+    white-space: nowrap;
   }
 
   /* Preços estilo EmporioBody */
   .pp-price-line {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
     margin-top: var(--space-2);
   }
   .pp-price-line .product-info__price-wrapper { margin-top: 0; }
   .product-info__price-wrapper .price {
-    color: #000000;
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
   }
-  /* Cores da linha de preço: valor preto, preço riscado cinza, selo de desconto com texto branco */
-  .product-info__price-wrapper .price--compare {
-    color: var(--color-text-light);
-  }
-  .product-info__price-wrapper .price--discount {
-    color: #FFFFFF;
-  }
+  /* Selo PIX - exibido uma única vez, ao lado do preço */
   .pp-pix-inline {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 14px;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(14, 159, 110, .08);
+    font-size: 12px;
     font-weight: 700;
-    color: #0E9F6E;
-    flex-wrap: wrap;
+    line-height: 1.35;
+    color: var(--pp-pix-color, #0E9F6E);
   }
+  .pp-pix-savings { white-space: nowrap; }
   .pp-row {
     display: flex;
     align-items: center;
     gap: 8px;
     margin-top: 6px;
     font-size: 14px;
+    line-height: 1.45;
     color: #111;
   }
   .pp-row svg { flex-shrink: 0; }
@@ -417,7 +437,7 @@
   }
   .pp-flags .footer__payment-icon { line-height: 0; }
   .pp-flags .payment-flag__svg {
-    height: 22px;
+    height: 18px;
     width: auto;
     display: block;
   }
@@ -453,36 +473,37 @@
     text-transform: none;
   }
 
-  /* Size Selector (pill, modelo Imperiojaleco) */
+  /* Size Selector (Nike Style Grid) */
   .size-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     gap: var(--space-2);
   }
 
   .size-button {
-    min-width: 64px;
-    height: 40px;
-    padding: 0 var(--space-4);
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--color-border);
+    border: 1px solid #111;
     border-radius: 999px;
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
+    color: #111;
     transition: all var(--transition-fast);
-    background: var(--color-bg);
+    background: #fff;
   }
 
-  .size-button:hover:not(.disabled) {
-    border-color: var(--color-primary);
+  /* Não sobrescreve o estado selecionado enquanto o mouse está sobre o botão */
+  .size-button:hover:not(.disabled):not(.active) {
+    background: #f5f5f5;
+    color: #111;
   }
 
   .size-button.active {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary);
-    color: var(--color-text-inverse);
+    border-color: #111;
+    background-color: #111;
+    color: #fff;
   }
 
   /* Esgotado mas selecionado — borda destaque, fundo acinzentado, texto visível */
@@ -500,6 +521,9 @@
     cursor: pointer;
     position: relative;
   }
+
+  /* Tamanho sem estoque fica oculto */
+  .size-button[hidden] { display: none; }
 
   .size-button.disabled::after {
     content: '';
@@ -613,7 +637,7 @@
     position: absolute;
     inset: 0;
     border: 2px solid var(--color-border-dark);
-    border-radius: inherit;
+    border-radius: var(--border-radius-md);
     background: linear-gradient(
       to bottom right,
       transparent calc(50% - 1px),
@@ -625,7 +649,7 @@
 
   .size-button.unavailable {
     opacity: 0.35;
-    background-color: var(--color-bg-secondary);
+    background-color: #fff;
     cursor: pointer;
     position: relative;
   }
@@ -660,7 +684,7 @@
   .variant-image-swatch {
     width: 44px;
     height: 44px;
-    border-radius: 10px;
+    border-radius: var(--border-radius-md);
     border: 2px solid var(--color-border);
     overflow: hidden;
     cursor: pointer;
@@ -694,8 +718,8 @@
   }
 
   .variant-image-swatch.active {
-    border-color: #111111;
-    box-shadow: 0 0 0 1px #111111;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
   }
 
   /* Cor selecionada: o bloco ativo continua destacado mesmo se a combinação estiver esgotada */
@@ -764,14 +788,6 @@
     height: 54px;
     font-weight: var(--font-weight-bold);
     text-transform: uppercase;
-    background-color: #111111 !important;
-    color: #ffffff !important;
-    border: none !important;
-    border-radius: 999px !important;
-  }
-  .btn-add-to-cart:hover {
-    background-color: #000000 !important;
-    color: #ffffff !important;
   }
 
   /* Bolha de aviso (ex.: estoque máximo) — não deforma o botão */
@@ -1027,85 +1043,6 @@
     color: var(--color-text);
   }
 
-  /* Card de ações ao lado do formulário (modelo Imperiojaleco) */
-  .product-info__action-cards {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    gap: 8px;
-    margin: var(--space-2) 0;
-  }
-  .product-info__action-cards > * { min-width: 0; width: 100%; }
-  @media (max-width: 767px) {
-    .product-info__action-cards { grid-template-columns: 1fr; }
-  }
-
-  .size-guide-trigger {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 40px;
-    padding: 5px 10px;
-    border: 1px solid #e5e5e5;
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    color: var(--color-text, #111);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: left;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .size-guide-trigger::after {
-    content: '›';
-    margin-left: auto;
-    font-size: 18px;
-    font-weight: 400;
-    color: #a6a6a6;
-  }
-  .size-guide-trigger svg {
-    flex: 0 0 30px;
-    width: 30px;
-    height: 30px;
-    padding: 7px;
-    box-sizing: border-box;
-    border-radius: 50%;
-    background: #111111;
-    color: #ffffff;
-  }
-
-  /* O snippet da tabela injeta CSS depois deste bloco — força o mesmo visual dos cards */
-  size-guide-modal .size-guide-trigger {
-    display: flex !important;
-    width: auto !important;
-    min-width: 220px !important;
-    min-height: 40px !important;
-    padding: 5px 10px !important;
-    margin: 0 !important;
-    border: 1px solid #e5e5e5 !important;
-    border-radius: 10px !important;
-    background: #ffffff !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important;
-    color: var(--color-text, #111) !important;
-    text-decoration: none !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    overflow: hidden !important;
-  }
-  size-guide-modal .size-guide-trigger svg {
-    flex: 0 0 30px !important;
-    width: 30px !important;
-    height: 30px !important;
-    padding: 7px !important;
-    box-sizing: border-box !important;
-    border-radius: 50% !important;
-    background: #111111 !important;
-    color: #ffffff !important;
-  }
-
   .size-guide-overlay {
     display: none;
     position: fixed;
@@ -1318,23 +1255,64 @@
 
     /* Título e preços */
     .product-info { gap: var(--space-4); }
-    .product-info__title { font-size: var(--font-size-xl); }
-    .product-info__price-wrapper .price { font-size: 24px; }
-    .pp-row { font-size: 13px; }
-    .pp-pix-inline { font-size: 12px; }
+    .product-info__title { font-size: 20px; line-height: 1.25; }
+    .pp-row { font-size: 12px; }
+    .pp-price-line { gap: 6px 8px; }
+    .pp-pix-inline { font-size: 10px; padding: 5px 8px; gap: 4px; align-items: center; white-space: normal; margin: 0 auto; }
+    .pp-pix-inline svg { width: 12px; height: 12px; flex-shrink: 0; margin-top: 1px; }
     .product-info__type { font-size: 11px; }
-    .product-info__price-wrapper .price { font-size: var(--font-size-xl); }
-    .product-info__price-wrapper .price--compare { font-size: var(--font-size-sm); }
-    .product-info__price-wrapper .price--discount { font-size: 11px; padding: 2px 6px; }
+
+    /* Preço, preço riscado e selo de desconto alinhados ao centro */
+    .product-info__price-wrapper .price-wrapper {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px 7px;
+    }
+    .product-info__price-wrapper .price { font-size: 28px; line-height: 1.1; }
+    .product-info__price-wrapper .price--compare { font-size: 12px; line-height: 1.2; }
+    .product-info__price-wrapper .price--discount {
+      font-size: 8px;
+      line-height: 1;
+      padding: 2px 5px;
+      align-self: center;
+    }
+    .product-info__installments { font-size: 12px; }
+    .product-info__pix { font-size: 10px; flex-wrap: wrap; }
 
     /* Formulário */
     .product-form { gap: var(--space-4); padding: var(--space-4) 0; }
     .option-selector { gap: var(--space-2); }
-    .option-selector__label { font-size: 12px; flex-wrap: wrap; }
+    .option-selector__label { font-size: 11px; flex-wrap: wrap; margin-bottom: 2px; }
 
     /* Seletores de tamanho e cor */
-    .size-grid { gap: 6px; }
-    .size-button { height: 40px; font-size: 13px; min-width: 56px; padding: 0 14px; }
+    .option-selector { gap: 6px; }
+    .size-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .size-button { height: 34px; font-size: 12px; border-radius: 999px; }
+
+    /* Tamanhos 100% redondos (círculos) no mobile */
+    .option-selector[data-option-name="tamanho"] .size-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .option-selector[data-option-name="tamanho"] .size-button {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid #111;
+      border-radius: 50%;
+      background: #fff;
+      color: #111;
+      font-size: 12px;
+    }
+    .option-selector[data-option-name="tamanho"] .size-button.active {
+      background: #111;
+      border-color: #111;
+      color: #fff;
+    }
+
     .color-swatch { width: 32px; height: 32px; }
     .variant-image-swatch { width: 40px; height: 40px; }
 
@@ -1400,8 +1378,8 @@
   }
 
   @media (max-width: 480px) {
-    .product-info__title { font-size: var(--font-size-xl); }
-    .size-grid { gap: 6px; }
+    .product-info__title { font-size: 20px; }
+    .size-grid { grid-template-columns: repeat(4, 1fr); }
     .product-trust__row { grid-template-columns: repeat(3, 1fr) !important; }
     .product-trust__item { flex-direction: column !important; text-align: center !important; }
     .pay-icon { width: 36px; height: 24px; }
@@ -1631,10 +1609,10 @@
           {%- endif -%}
           {%- assign pp_pix_pct = section.settings.pix_discount_percent | default: 5 -%}
           {%- assign pp_pix_multiplier = 100 | minus: pp_pix_pct -%}
-          {%- assign pp_pix_price = product.price | times: pp_pix_multiplier | divided_by: 100 | money -%}
-          {%- comment -%} Texto parametrizado ([valor], [desconto]) com o valor em destaque {%- endcomment -%}
-          {%- assign pp_pix_price_bold = pp_pix_price | prepend: '<strong>' | append: '</strong>' -%}
-          {%- assign pp_pix_text = section.settings.pix_discount_text | replace: '[valor]', pp_pix_price_bold | replace: '[desconto]', pp_pix_pct -%}
+          {%- assign pp_pix_cents = product.price | times: pp_pix_multiplier | divided_by: 100 | round -%}
+          {%- assign pp_pix_price = pp_pix_cents | money -%}
+          {%- assign pp_savings = product.price | minus: pp_pix_cents | money -%}
+          {%- assign pp_pix_text = section.settings.pix_discount_text | replace: '[valor]', pp_pix_price | replace: '[desconto]', pp_pix_pct | replace: '[economia]', pp_savings -%}
 
           {%- comment -%} Atacado via metafield (com ou sem o modo ativo) {%- endcomment -%}
           {%- assign wholesale_raw = product.metafields.custom.wholesale_price | default: product.metafields.custom.preco_atacado -%}
@@ -1677,8 +1655,8 @@
               {%- render 'price', product: product -%}
             </div>
             {%- if pp_pix_on -%}
-              <div class="pp-pix-inline">
-                <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true" style="flex-shrink:0;display:block;"><path fill="#0E9F6E" d="M242.4 292.5C247.8 287.1 257 287.1 262.5 292.5L339.5 369.5C353.7 383.7 372.6 391.5 392.6 391.5H407.7L310.6 488.6C280.3 518.1 231.1 518.1 200.8 488.6L103.3 391.2H112.6C132.7 391.2 151.5 383.4 165.7 369.2L242.4 292.5zM262.5 218.9C256.1 224.4 247.9 224.5 242.4 218.9L165.7 142.2C151.5 127.1 132.6 120.2 112.6 120.2H103.3L200.7 22.8C231.1-7.6 280.3-7.6 310.6 22.8L407.8 119.9H392.6C372.6 119.9 353.7 127.7 339.5 141.9L262.5 218.9zM112.6 142.7C126.4 142.7 139.1 148.3 149.8 158.1L226.5 234.8C233.6 241.9 242.9 245.4 252.2 245.4C261.5 245.4 270.8 241.9 277.9 234.8L354.9 157.8C364.7 148.1 378.3 142.5 392.6 142.5H430.3L488.6 200.8C518.9 231.1 518.9 280.3 488.6 310.6L430.3 368.9H392.6C378.3 368.9 364.7 363.3 354.9 353.5L277.9 276.5C264.4 262.1 240.1 262.1 226.6 276.6L149.8 353.3C139.1 363.1 126.4 368.7 112.6 368.7H81.8L22.8 310.6C-7.6 280.3-7.6 231.1 22.8 200.8L81.8 142.7H112.6z"/></svg>
+              <div class="pp-pix-inline product-info__pix" style="--pp-pix-color: {{ section.settings.pix_discount_color }}">
+                <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true" style="flex-shrink:0;display:block;"><path fill="currentColor" d="M242.4 292.5C247.8 287.1 257 287.1 262.5 292.5L339.5 369.5C353.7 383.7 372.6 391.5 392.6 391.5H407.7L310.6 488.6C280.3 518.1 231.1 518.1 200.8 488.6L103.3 391.2H112.6C132.7 391.2 151.5 383.4 165.7 369.2L242.4 292.5zM262.5 218.9C256.1 224.4 247.9 224.5 242.4 218.9L165.7 142.2C151.5 127.1 132.6 120.2 112.6 120.2H103.3L200.7 22.8C231.1-7.6 280.3-7.6 310.6 22.8L407.8 119.9H392.6C372.6 119.9 353.7 127.7 339.5 141.9L262.5 218.9zM112.6 142.7C126.4 142.7 139.1 148.3 149.8 158.1L226.5 234.8C233.6 241.9 242.9 245.4 252.2 245.4C261.5 245.4 270.8 241.9 277.9 234.8L354.9 157.8C364.7 148.1 378.3 142.5 392.6 142.5H430.3L488.6 200.8C518.9 231.1 518.9 280.3 488.6 310.6L430.3 368.9H392.6C378.3 368.9 364.7 363.3 354.9 353.5L277.9 276.5C264.4 262.1 240.1 262.1 226.6 276.6L149.8 353.3C139.1 363.1 126.4 368.7 112.6 368.7H81.8L22.8 310.6C-7.6 280.3-7.6 231.1 22.8 200.8L81.8 142.7H112.6z"/></svg>
                 <span data-pix-inline-text>{{ pp_pix_text }}</span>
               </div>
             {%- endif -%}
@@ -1696,7 +1674,7 @@
           {%- endif -%}
 
           {%- if section.settings.installments_enabled -%}
-            <div class="pp-row">
+            <div class="pp-row product-info__installments">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
               <span data-installments-text>{{ inst_txt }}</span>
             </div>
@@ -1705,6 +1683,7 @@
           <div class="pp-flags">
             {% render 'payment-flag', brand: 'visa' %}
             {% render 'payment-flag', brand: 'mastercard' %}
+            {% render 'payment-flag', brand: 'amex' %}
             {% render 'payment-flag', brand: 'elo' %}
             {% render 'payment-flag', brand: 'hipercard' %}
           </div>
@@ -2972,8 +2951,9 @@
           var pixCents = Math.round(priceCents * (100 - sectionSettings.pix_discount_percent) / 100);
           var pixVal = fmtCents(pixCents);
           var pixHtml = sectionSettings.pix_discount_text
-            .replace('[valor]', '<strong>' + pixVal + '</strong>')
-            .replace('[desconto]', sectionSettings.pix_discount_percent);
+            .replace('[valor]', pixVal)
+            .replace('[desconto]', sectionSettings.pix_discount_percent)
+            .replace('[economia]', fmtCents(priceCents - pixCents));
           pixEl.innerHTML = pixHtml;
         }
       }
