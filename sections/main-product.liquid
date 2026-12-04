@@ -344,6 +344,10 @@
   }
 
   .product-info__price-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
     margin-top: var(--space-4);
     padding-top: var(--space-3);
     border-top: 1px solid rgba(0, 0, 0, .07);
@@ -3235,11 +3239,13 @@
             var compareCents = parseCents(matchedVariant.compare_at_price);
             var priceCentsVal = parseCents(matchedVariant.price);
             var discountPct = compareCents > 0 ? Math.round((compareCents - priceCentsVal) / compareCents * 100) : 0;
-            priceWrapper.innerHTML = '<span class="price price--sale">' + matchedVariant.price + '</span>' +
+            priceWrapper.innerHTML = '<div class="price-wrapper">' +
+              '<span class="price price--sale">' + matchedVariant.price + '</span>' +
               '<span class="price price--compare">' + matchedVariant.compare_at_price + '</span>' +
-              '<span class="price price--discount">-' + discountPct + '%</span>';
+              '<span class="price price--discount">-' + discountPct + '%</span>' +
+              '</div>';
           } else {
-            priceWrapper.innerHTML = '<span class="price">' + matchedVariant.price + '</span>';
+            priceWrapper.innerHTML = '<div class="price-wrapper"><span class="price">' + matchedVariant.price + '</span></div>';
           }
         }
 
