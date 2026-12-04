@@ -374,7 +374,8 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .product-info__price-wrapper .price--discount {
+  /* Especificidade maior que .price para o 7px vencer o font-size de 32px */
+  .product-info__price-wrapper .price.price--discount {
     align-self: center;
     font-size: 7px;
     background: transparent;
@@ -1275,7 +1276,7 @@
     }
     .product-info__price-wrapper .price { font-size: 28px; line-height: 1.1; }
     .product-info__price-wrapper .price--compare { font-size: 12px; line-height: 1.2; }
-    .product-info__price-wrapper .price--discount {
+    .product-info__price-wrapper .price.price--discount {
       font-size: 8px;
       line-height: 1;
       padding: 2px 5px;
