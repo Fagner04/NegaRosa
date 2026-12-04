@@ -73,14 +73,17 @@
   #cwi-section-{{ section.id }} {
     background-color: {{ section.settings.section_background | default: '#f2f2f2' }};
   }
-  #cwi-section-{{ section.id }} .cwi {
-    {%- if panel_image_url -%}
-    /* Foto cobrindo a seção inteira, de ponta a ponta (atrás do painel e dos cards) */
-    background-image: url('{{ panel_image_url }}');
-    background-repeat: no-repeat;
-    background-position: {{ section.settings.image_position | default: 'left center' }};
-    background-size: cover;
-    {%- endif -%}
+  /* Foto de fundo só no desktop — no mobile aparece apenas a cor da seção (como no SiteMyrian) */
+  @media screen and (min-width: 769px) {
+    #cwi-section-{{ section.id }} .cwi {
+      {%- if panel_image_url -%}
+      /* Foto cobrindo a seção inteira, de ponta a ponta (atrás do painel e dos cards) */
+      background-image: url('{{ panel_image_url }}');
+      background-repeat: no-repeat;
+      background-position: {{ section.settings.image_position | default: 'left center' }};
+      background-size: cover;
+      {%- endif -%}
+    }
   }
   #cwi-panel-{{ section.id }} {
     background-color: {{ section.settings.background1 | default: '#e5e4e4' }};
@@ -164,13 +167,13 @@
       "type": "image_picker",
       "id": "image",
       "label": "Foto do painel",
-      "info": "Aparece como fundo do painel esquerdo, atrás do título e do botão."
+      "info": "Fundo de toda a seção no desktop (atrás do painel e dos cards). No mobile aparece apenas a cor de fundo."
     },
     {
       "type": "select",
       "id": "image_position",
       "label": "Posição da foto",
-      "info": "Ajuste se a modela ficar cortada lateralmente.",
+      "info": "Ajuste se a modela ficar cortada lateralmente (apenas no desktop).",
       "options": [
         { "value": "left center", "label": "Esquerda (padrão)" },
         { "value": "center center", "label": "Centro" },
