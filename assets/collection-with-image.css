@@ -369,6 +369,8 @@
   }
   .cwi__cta { padding: 7px 14px; font-size: 12px; }
   .cwi__arrow { display: none; }
+  /* Gutter à direita: o card não fica colado na borda da tela no mobile */
+  .cwi__carousel-wrap { padding-right: 20px; }
   .cwi__track {
     display: flex;
     overflow-x: auto;
