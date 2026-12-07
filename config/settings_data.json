@@ -18,7 +18,7 @@
     "header_bg_gradient_start": "#FFFFFF",
     "header_bg_gradient_end": "#FFA7CE",
     "header_bg_gradient_direction": "diagonal",
-    "header_transparent": false,
+    "header_transparent": true,
     "header_bg_mode": "transparent",
     "header_frosted_opacity": 10,
     "header_backdrop_blur": 0,
