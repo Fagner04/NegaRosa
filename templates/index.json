@@ -12,8 +12,34 @@
     "hero-banner": {
       "type": "hero-banner",
       "blocks": {
+        "slide_AEwWAV": {
+          "type": "slide",
+          "settings": {
+            "image_mobile": "shopify://shop_images/Banner_site_Mobile_Oficial.svg",
+            "tag": "Lançamento",
+            "title": "CONECTE-SE AGORA",
+            "subtitle": "Descubra os novos lançamentos e encontre sua próxima conquista.",
+            "button_text": "Comprar Agora",
+            "button_url": "",
+            "button_text_2": "Saiba Mais",
+            "button_url_2": "",
+            "btn1_bg": "",
+            "btn1_text": "",
+            "btn2_bg": "",
+            "btn2_text": "",
+            "btn2_border": "",
+            "text_position": "bottom-left",
+            "text_color": "light",
+            "title_lines": "auto",
+            "tag_color": "",
+            "title_color": "",
+            "subtitle_color": "",
+            "overlay_style": "dark"
+          }
+        },
         "slide-1": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/CAPA_BANNER_SITE_4.svg",
             "image_mobile": "shopify://shop_images/MOBILE_900_x_1650_px_1.svg",
@@ -40,6 +66,7 @@
         },
         "slide-2": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/CAPA_BANNER_SITE_4.svg",
             "image_mobile": "shopify://shop_images/MOBILE_900_x_1650_px_1.svg",
@@ -91,6 +118,7 @@
         }
       },
       "block_order": [
+        "slide_AEwWAV",
         "slide-1",
         "slide-2",
         "slide-3"
@@ -231,8 +259,11 @@
       "settings": {
         "collection": "blusas",
         "products_count": 12,
+        "card_badge_text": "NOVO",
+        "section_background": "#f2f2f2",
         "background1": "#e5e4e4",
         "image": "shopify://shop_images/Banner_site_oficial_7.svg",
+        "image_position": "left center",
         "text_color": "#3a3a3a",
         "title": "COLEÇÕES FITNESS",
         "button_background": "#1c1c1c",
