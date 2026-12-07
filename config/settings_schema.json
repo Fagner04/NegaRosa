@@ -980,6 +980,16 @@
     "name": "Redes Sociais",
     "settings": [
       {
+        "type": "header",
+        "content": "📷 Imagem de compartilhamento (Open Graph)"
+      },
+      {
+        "type": "image_picker",
+        "id": "og_image",
+        "label": "Imagem padrão",
+        "info": "Usada quando a página não tem imagem própria (ex.: home). Recomendado: 1200x630px. Se vazia, usa o logo padrão do tema."
+      },
+      {
         "type": "text",
         "id": "social_instagram_link",
         "label": "Instagram"
