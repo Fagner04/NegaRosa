@@ -40,14 +40,12 @@
 
 <style>
   .cart-frete-fab {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 10070;
+    align-self: flex-end;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     height: 52px;
+    margin-top: -12px;
     padding: 0 22px;
     border: 0;
     border-radius: 999px;
@@ -137,9 +135,8 @@
 
   @media (max-width: 749px) {
     .cart-frete-fab {
-      right: 16px;
-      bottom: 86px;
       height: 48px;
+      margin-top: -6px;
       padding: 0 18px;
       font-size: 13px;
     }
