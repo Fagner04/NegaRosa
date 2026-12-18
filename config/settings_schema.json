@@ -490,6 +490,18 @@
         "id": "frete_badge_texto",
         "label": "Texto do badge",
         "default": "Primeira troca grátis"
+      },
+      {
+        "type": "color",
+        "id": "frete_badge_gradiente_inicio",
+        "label": "Cor inicial do gradiente do badge (mobile)",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "frete_badge_gradiente_fim",
+        "label": "Cor final do gradiente do badge (mobile)",
+        "default": "#C9A227"
       }
     ]
   },

@@ -18,6 +18,13 @@
   {%- assign produto_valor = 0 -%}
 {%- endif -%}
 
+<style>
+  .frete-calc {
+    --frete-badge-grad-start: {{ settings.frete_badge_gradiente_inicio | default: '#111111' }};
+    --frete-badge-grad-end: {{ settings.frete_badge_gradiente_fim | default: '#C9A227' }};
+  }
+</style>
+
 <div class="frete-calc">
   <div class="frete-calc__header">
     <svg class="frete-calc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
