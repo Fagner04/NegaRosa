@@ -5,11 +5,15 @@
   - Banner (banner: true): countdown visível. Use na página do carrinho.
 
   Uso:
-    {% render 'cart-timer' %}                (motor, ex: layout)
-    {% render 'cart-timer', banner: true %}  (motor + banner, ex: main-cart)
+    {% render 'cart-timer' %}                          (motor, ex: layout)
+    {% render 'cart-timer', banner: true %}            (motor + banner, ex: main-cart)
+    {% render 'cart-timer', banner: true, force: true %}
+
+  O parametro "force" mantem o motor ativo mesmo quando o toggle global
+  "cart_timer_enabled" estiver desligado na loja (util na sacolinha).
 {%- endcomment -%}
 
-{%- if settings.cart_timer_enabled -%}
+{%- if force or settings.cart_timer_enabled -%}
 
 {%- if banner -%}
 <div class="cart-timer" data-cart-timer hidden>

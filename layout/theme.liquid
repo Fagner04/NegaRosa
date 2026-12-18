@@ -213,8 +213,10 @@
   <!-- Overlay for menus/modals -->
   <div class="overlay" id="overlay"></div>
 
-  <!-- Motor do temporizador do carrinho (config em Configurações > Carrinho) -->
-  {% render 'cart-timer' %}
+  <!-- Motor do temporizador do carrinho (config em Configurações > Carrinho).
+       Force: o motor precisa rodar em todas as paginas para esvaziar a sacolinha
+       quando o prazo expirar, mesmo se o toggle global estiver desligado. -->
+  {% render 'cart-timer', force: true %}
 
   <!-- Theme Scripts -->
   <script src="{{ 'global.js' | asset_url }}" defer></script>
