@@ -28,23 +28,13 @@
 
     var countEl = document.getElementById('FloatingCartCount');
     var metaEl = document.getElementById('FloatingCartMeta');
-    var hideTimer = null;
     var lastCount = -1;
     var moneyFormatter = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
     function setVisible(visible) {
       pill.classList.toggle('is-visible', visible);
       pill.setAttribute('aria-hidden', visible ? 'false' : 'true');
-      clearTimeout(hideTimer);
-      if (visible) {
-        hideTimer = setTimeout(function () { setVisible(false); }, 7000);
-      }
     }
-
-    pill.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
-    pill.addEventListener('mouseleave', function () {
-      if (pill.classList.contains('is-visible')) setVisible(true);
-    });
 
     function render(cart) {
       var count = (cart && cart.item_count) || 0;
@@ -75,6 +65,25 @@
     if (headerCount && window.MutationObserver) {
       new MutationObserver(refresh).observe(headerCount, { childList: true, characterData: true, subtree: true });
     }
+
+    // Também intercepta requisições de add ao carrinho (cobre fluxos que não mexem no header)
+    var nativeFetch = window.fetch;
+    if (nativeFetch) {
+      window.fetch = function (input, init) {
+        var url = typeof input === 'string' ? input : (input && input.url) || '';
+        var method = init && init.method ? init.method.toUpperCase() : (input && input.method ? input.method.toUpperCase() : 'GET');
+        var isAdd = /\/cart\/add(\.js)?(\?|$)/.test(url) && method === 'POST';
+        var promise = nativeFetch.apply(this, arguments);
+        if (isAdd) {
+          promise.then(function (res) { if (res && res.ok) refresh(); }).catch(function () {});
+        }
+        return promise;
+      };
+    }
+
     document.addEventListener('cart:updated', refresh);
+
+    // Já havia itens na sacola: exibe ao carregar a página
+    refresh();
   })();
 </script>
