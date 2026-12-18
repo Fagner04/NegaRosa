@@ -493,15 +493,9 @@
       },
       {
         "type": "color",
-        "id": "frete_badge_gradiente_inicio",
-        "label": "Cor inicial do gradiente do badge (mobile)",
+        "id": "frete_cta_cor",
+        "label": "Cor do botão de calcular frete",
         "default": "#111111"
-      },
-      {
-        "type": "color",
-        "id": "frete_badge_gradiente_fim",
-        "label": "Cor final do gradiente do badge (mobile)",
-        "default": "#C9A227"
       }
     ]
   },
