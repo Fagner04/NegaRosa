@@ -332,11 +332,12 @@
     }
   }
 
-  /* Calculadora de frete fica apenas na pagina de produto.
-     Bloqueia qualquer widget injetado na sacolinha (ex.: .grit-frete). */
-  body.template-cart .grit-frete,
-  body.template-cart [data-grit-frete],
-  body.template-cart .frete-calc {
+  /* Calculadora de frete inline fica apenas na pagina de produto.
+     Bloqueia qualquer widget injetado no resumo da sacolinha (ex.: .grit-frete).
+     O frete do botao flutuante vive fora do resumo e nao e afetado. */
+  body.template-cart .cart-summary .grit-frete,
+  body.template-cart .cart-summary [data-grit-frete],
+  body.template-cart .cart-summary .frete-calc {
     display: none !important;
   }
 </style>
@@ -348,7 +349,10 @@
       <h1 class="cart-title">Sua Sacola</h1>
       {% comment %}Timer de reserva: se nao finalizar, a sacolinha é esvaziada.{% endcomment %}
       {% render 'cart-timer', banner: true, force: true %}
-      
+
+      {% comment %}Botao flutuante de frete: drawer no mobile / popup no desktop.{% endcomment %}
+      {% render 'cart-frete-fab', cart: cart %}
+
       <form action="/cart" method="post" id="CartForm" class="cart-container">
         
         <!-- Left: Cart Items List -->

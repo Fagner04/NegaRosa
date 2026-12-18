@@ -1,0 +1,204 @@
+{%- comment -%}
+  Snippet: cart-frete-fab
+  Botão flutuante "Calcular frete" EXCLUSIVO da sacolinha.
+  - Mobile: abre um drawer (bottom sheet).
+  - Desktop: abre um popup centralizado.
+  Reaproveita o widget de frete já homologado do tema ('frete-calculator').
+{%- endcomment -%}
+
+{%- if cart.item_count > 0 and settings.frete_ativo and settings.frete_api_url != blank -%}
+
+<button type="button" class="cart-frete-fab" id="CartFreteFab" aria-expanded="false" aria-controls="CartFreteModal">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true">
+    <rect x="1" y="3" width="15" height="13" rx="1"></rect>
+    <polygon points="16,8 20,10 20,16 16,16"></polygon>
+    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+  </svg>
+  <span>Calcular frete</span>
+</button>
+
+<div class="cart-frete-modal" id="CartFreteModal" role="dialog" aria-modal="true" aria-label="Calcular frete" aria-hidden="true">
+  <div class="cart-frete-modal__overlay" data-cart-frete-close></div>
+
+  <div class="cart-frete-modal__panel" role="document">
+    <div class="cart-frete-modal__header">
+      <strong class="cart-frete-modal__title">Veja o frete e o prazo</strong>
+      <button type="button" class="cart-frete-modal__close" data-cart-frete-close aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="20" height="20" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-frete-modal__body">
+      {% render 'frete-calculator', cart: cart %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .cart-frete-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10070;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--color-button-bg, var(--color-primary, #111));
+    color: var(--color-button-text, #fff);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+  .cart-frete-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+  }
+  .cart-frete-fab svg { flex: 0 0 auto; }
+  .cart-frete-fab[aria-expanded="true"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cart-frete-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10080;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .cart-frete-modal.is-open { display: flex; }
+  .cart-frete-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 15, 15, 0.45);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  .cart-frete-modal__panel {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-sizing: border-box;
+    background-color: var(--color-bg, #fff);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  }
+  .cart-frete-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .cart-frete-modal__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text, #111);
+  }
+  .cart-frete-modal__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text, #111);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .cart-frete-modal__close:hover { background-color: rgba(0, 0, 0, 0.06); }
+
+  /* O widget reaproveitado já traz seu próprio card — aqui ele fica sem borda extra */
+  .cart-frete-modal__body .frete-calc {
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  @media (max-width: 749px) {
+    .cart-frete-fab {
+      right: 16px;
+      bottom: 86px;
+      height: 48px;
+      padding: 0 18px;
+      font-size: 13px;
+    }
+    .cart-frete-modal {
+      padding: 0;
+      align-items: flex-end;
+    }
+    .cart-frete-modal__panel {
+      max-width: none;
+      max-height: 86vh;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      animation: cart-frete-sheet 0.25s ease;
+    }
+    @keyframes cart-frete-sheet {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cart-frete-fab, .cart-frete-modal__panel { transition: none; animation: none; }
+  }
+</style>
+
+<script>
+  (function () {
+    var fab = document.getElementById('CartFreteFab');
+    var modal = document.getElementById('CartFreteModal');
+    if (!fab || !modal) return;
+
+    var overflowAntes = '';
+
+    function abrir() {
+      overflowAntes = document.body.style.overflow;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      fab.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      var input = modal.querySelector('.frete-cep-input');
+      if (input) {
+        setTimeout(function () { try { input.focus(); } catch (e) {} }, 250);
+      }
+    }
+
+    function fechar() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      fab.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = overflowAntes;
+    }
+
+    fab.addEventListener('click', abrir);
+    modal.querySelectorAll('[data-cart-frete-close]').forEach(function (el) {
+      el.addEventListener('click', fechar);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) fechar();
+    });
+  })();
+</script>
+
+{%- endif -%}
