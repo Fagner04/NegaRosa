@@ -1,0 +1,138 @@
+/* ============================================================
+   component-floating-cart.css
+   Sacolinha flutuante — aparece ao adicionar produtos
+   ============================================================ */
+
+.floating-cart {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 236px;
+  padding: 9px 18px 9px 9px;
+  border: 1px solid var(--color-border, #ececef);
+  border-radius: 999px;
+  background-color: var(--color-bg, #fff);
+  color: var(--color-text, #111);
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.96);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease;
+}
+
+.floating-cart.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.floating-cart:hover,
+.floating-cart:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  outline: none;
+}
+
+.floating-cart__icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-button-bg, var(--color-primary, #111));
+  color: var(--color-button-text, #fff);
+}
+
+.floating-cart__icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.floating-cart__count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 2px solid var(--color-bg, #fff);
+  background: var(--color-accent, #d81b73);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.floating-cart__count.is-bump {
+  animation: floating-cart-bump 0.45s ease;
+}
+
+@keyframes floating-cart-bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.floating-cart__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.floating-cart__label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-light, #757575);
+}
+
+.floating-cart__meta {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.floating-cart__arrow {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--color-text-light, #757575);
+}
+
+@media (max-width: 749px) {
+  .floating-cart {
+    left: 12px;
+    bottom: 12px;
+    min-width: 0;
+    gap: 9px;
+    padding: 8px 14px 8px 8px;
+  }
+  .floating-cart__icon { width: 38px; height: 38px; }
+  .floating-cart__icon svg { width: 18px; height: 18px; }
+  .floating-cart__meta { font-size: 12px; }
+  .floating-cart__arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-cart,
+  .floating-cart__count.is-bump { transition: none; animation: none; }
+}

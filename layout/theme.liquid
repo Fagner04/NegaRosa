@@ -107,6 +107,7 @@
   {{ 'component-header.css' | asset_url | stylesheet_tag }}
   {{ 'component-hero.css' | asset_url | stylesheet_tag }}
   {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+  {{ 'component-floating-cart.css' | asset_url | stylesheet_tag }}
   {{ 'section-categories.css' | asset_url | stylesheet_tag }}
   {{ 'section-drops.css' | asset_url | stylesheet_tag }}
   {{ 'section-trending.css' | asset_url | stylesheet_tag }}
@@ -409,6 +410,7 @@
   </script>
 
   {% render 'wishlist-drawer' %}
+  {% render 'floating-cart' %}
   {% render 'cookie-consent' %}
 
   <!-- Lucide Icons (uso: <i data-lucide="nome"></i>) -->

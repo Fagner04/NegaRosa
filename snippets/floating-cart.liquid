@@ -1,0 +1,80 @@
+{%- comment -%}
+  Snippet: floating-cart
+  Sacolinha flutuante que aparece ao adicionar produtos,
+  exibindo quantidade de itens e valor total da sacola.
+{%- endcomment -%}
+
+<a href="{{ routes.cart_url }}" class="floating-cart" id="FloatingCart" aria-label="Ver sacola" aria-hidden="true">
+  <span class="floating-cart__icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 8h12l1 13H5L6 8z"></path>
+      <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+    </svg>
+    <span class="floating-cart__count" id="FloatingCartCount" aria-hidden="true">0</span>
+  </span>
+  <span class="floating-cart__info">
+    <span class="floating-cart__label">Sua sacola</span>
+    <span class="floating-cart__meta" id="FloatingCartMeta" aria-live="polite">0 itens</span>
+  </span>
+  <svg class="floating-cart__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</a>
+
+<script>
+  (function () {
+    var pill = document.getElementById('FloatingCart');
+    if (!pill) return;
+
+    var countEl = document.getElementById('FloatingCartCount');
+    var metaEl = document.getElementById('FloatingCartMeta');
+    var hideTimer = null;
+    var lastCount = -1;
+    var moneyFormatter = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function setVisible(visible) {
+      pill.classList.toggle('is-visible', visible);
+      pill.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      clearTimeout(hideTimer);
+      if (visible) {
+        hideTimer = setTimeout(function () { setVisible(false); }, 7000);
+      }
+    }
+
+    pill.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+    pill.addEventListener('mouseleave', function () {
+      if (pill.classList.contains('is-visible')) setVisible(true);
+    });
+
+    function render(cart) {
+      var count = (cart && cart.item_count) || 0;
+      var valor = moneyFormatter.format(((cart && cart.total_price) || 0) / 100);
+
+      countEl.textContent = count;
+      metaEl.textContent = count + (count === 1 ? ' item · ' : ' itens · ') + valor;
+
+      if (count !== lastCount && count > 0) {
+        countEl.classList.remove('is-bump');
+        void countEl.offsetWidth;
+        countEl.classList.add('is-bump');
+      }
+      lastCount = count;
+      setVisible(count > 0);
+    }
+
+    function refresh() {
+      var url = (window.routes && window.routes.cart_url ? window.routes.cart_url : '/cart') + '.js';
+      fetch(url, { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(render)
+        .catch(function () {});
+    }
+
+    // Qualquer atualização do contador no header (todos os fluxos de add) dispara a sacolinha
+    var headerCount = document.querySelector('.header__cart-count');
+    if (headerCount && window.MutationObserver) {
+      new MutationObserver(refresh).observe(headerCount, { childList: true, characterData: true, subtree: true });
+    }
+    document.addEventListener('cart:updated', refresh);
+  })();
+</script>
