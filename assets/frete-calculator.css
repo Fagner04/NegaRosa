@@ -6,7 +6,7 @@
 .frete-calc {
   margin-top: 1.5rem;
   padding: 1.25rem;
-  border: 1px solid var(--color-border, #ececef);
+  border: none;
   border-radius: 20px;
   background-color: var(--color-bg, #fff);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.045);
@@ -64,7 +64,7 @@
   min-width: 0;
   height: 54px;
   padding: 0 1.125rem;
-  border: 1px solid var(--color-border, #e4e4e7);
+  border: none;
   border-radius: 14px;
   font-size: 16px;
   font-weight: 500;
@@ -77,8 +77,7 @@
 
 .frete-calc__input:focus {
   background-color: var(--color-bg, #fff);
-  border-color: var(--color-accent, #d81b73);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent, #d81b73) 12%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent, #d81b73) 16%, transparent);
 }
 
 .frete-calc__input::placeholder {
@@ -90,8 +89,8 @@
   width: 100%;
   height: 52px;
   padding: 0 1.125rem;
-  background: var(--frete-cta-bg, #111);
-  color: var(--color-button-text, #fff);
+  background: var(--frete-cta-bg, #FDE8F1);
+  color: var(--color-text, #111);
   border: none;
   border-radius: 14px;
   font-size: 0.8125rem;
@@ -245,9 +244,9 @@
   width: 100%;
   height: 52px;
   padding: 0 1.125rem;
-  background: var(--frete-cta-bg, #111);
+  background: var(--frete-cta-bg, #FDE8F1);
   border: none;
-  color: var(--color-button-text, #fff);
+  color: var(--color-text, #111);
   border-radius: 14px;
   font-size: 0.8125rem;
   font-weight: 700;

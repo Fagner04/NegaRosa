@@ -494,8 +494,8 @@
       {
         "type": "color",
         "id": "frete_cta_cor",
-        "label": "Cor do botão de calcular frete",
-        "default": "#111111"
+        "label": "Cor de fundo do botão de calcular frete",
+        "default": "#FDE8F1"
       }
     ]
   },
