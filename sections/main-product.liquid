@@ -877,7 +877,7 @@
   .product-details {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0;
   }
 
   /* Acordeão na coluna esquerda, abaixo da descrição */
@@ -888,12 +888,14 @@
 
   .product-details__item {
     border: 0;
+    border-bottom: 1px solid #ececef;
     border-radius: 0;
     background: transparent;
     box-shadow: none;
     padding: 0 var(--space-4);
     overflow: hidden;
   }
+  .product-details__item:last-child { border-bottom: 0; }
   .product-details__item.active {
     background: transparent;
     box-shadow: none;
