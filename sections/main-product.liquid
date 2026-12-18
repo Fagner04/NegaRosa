@@ -118,7 +118,8 @@
     grid-template-areas:
       "main second"
       "desc desc"
-      "acc acc";
+      "acc acc"
+      "social social";
     gap: var(--space-3);
     align-items: start;
     direction: ltr;
@@ -202,7 +203,8 @@
     grid-template-areas:
       "main"
       "desc"
-      "acc";
+      "acc"
+      "social";
   }
   .product-gallery--single .product-gallery__main {
     grid-area: main;
@@ -993,6 +995,17 @@
     line-height: 1.6;
   }
   .product-details__content .troca-alert { border-radius: 10px; }
+
+  /* Desktop: favoritos/compartilhar centralizado na coluna esquerda, abaixo do acordeão */
+  @media (min-width: 992px) {
+    .product-gallery > .product-social {
+      grid-area: social;
+      width: 100%;
+      max-width: 560px;
+      justify-self: center;
+      margin-top: var(--space-6);
+    }
+  }
 
   @media (max-width: 991px) {
     .product-container {
@@ -2179,7 +2192,8 @@
         {%- endform -%}
 
         <!-- Favoritos + Compartilhar -->
-        <div class="product-social">
+        <span id="ProductSocialHome" hidden></span>
+        <div class="product-social" id="ProductSocial">
 
           <button class="product-social__wishlist" id="WishlistBtn" aria-label="Salvar como favoritos" data-product-id="{{ product.id }}">
             <span class="product-social__wishlist-text">Salvar como favoritos</span>
@@ -2759,7 +2773,27 @@
       (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
     })();
 
+    // Desktop: mover favoritos/compartilhar para a coluna esquerda (galeria),
+    // centralizado abaixo do acordeão. No mobile permanece na coluna de informações.
+    (function relocateSocialDesktop(){
+      var socialEl = document.getElementById('ProductSocial');
+      var socialHome = document.getElementById('ProductSocialHome');
+      var galleryEl = document.querySelector('.product-gallery');
+      if (!socialEl || !socialHome || !socialHome.parentNode || !galleryEl) return;
 
+      var mq = window.matchMedia('(min-width: 992px)');
+      function apply(e){
+        if (e.matches) {
+          if (socialEl.parentNode !== galleryEl) {
+            galleryEl.appendChild(socialEl);
+          }
+        } else if (socialEl.parentNode !== socialHome.parentNode) {
+          socialHome.parentNode.insertBefore(socialEl, socialHome.nextSibling);
+        }
+      }
+      apply(mq);
+      (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply));
+    })();
 
     // Product Gallery Image Swap
     var mainImg = document.getElementById('ProductMainImage');
