@@ -410,7 +410,9 @@
   </script>
 
   {% render 'wishlist-drawer' %}
-  {% render 'floating-cart' %}
+  {% unless template.name == 'cart' %}
+    {% render 'floating-cart' %}
+  {% endunless %}
   {% render 'cookie-consent' %}
 
   <!-- Lucide Icons (uso: <i data-lucide="nome"></i>) -->
