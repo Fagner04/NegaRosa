@@ -887,12 +887,17 @@
   }
 
   .product-details__item {
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    border-radius: var(--border-radius-md, 12px);
-    background: var(--color-bg, #fff);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    border: 0;
+    border-radius: 14px;
+    background: #f7f7f8;
+    box-shadow: none;
     padding: 0 var(--space-4);
     overflow: hidden;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .product-details__item.active {
+    background: var(--color-bg, #fff);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
   }
 
   .product-details__trigger {
