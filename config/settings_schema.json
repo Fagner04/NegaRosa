@@ -490,12 +490,6 @@
         "id": "frete_badge_texto",
         "label": "Texto do badge",
         "default": "Primeira troca grátis"
-      },
-      {
-        "type": "color",
-        "id": "frete_cta_cor",
-        "label": "Cor de fundo do botão de calcular frete",
-        "default": "#FDE8F1"
       }
     ]
   },
