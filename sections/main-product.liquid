@@ -998,6 +998,8 @@
 
   /* Desktop: favoritos/compartilhar centralizado na coluna esquerda, abaixo do acordeão */
   @media (min-width: 992px) {
+    /* O favoritos sai do formulário; remove a borda inferior que ficou órfã */
+    .product-form { border-bottom: 0; }
     .product-gallery > .product-social {
       grid-area: social;
       width: 100%;
