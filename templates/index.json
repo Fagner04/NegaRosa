@@ -50,7 +50,7 @@
             "button_url": "shopify://collections/colecao-life-urban",
             "button_text_2": "Saiba Mais",
             "button_url_2": "shopify://collections/colecao-life-urban",
-            "btn1_bg": "#92AEA9",
+            "btn1_bg": "#92aea9",
             "btn1_text": "#0f0f0f",
             "btn2_bg": "#ffffff",
             "btn2_text": "#000000",
@@ -76,7 +76,7 @@
             "button_url": "shopify://collections/colecao-life-urban",
             "button_text_2": "Saiba Mais",
             "button_url_2": "shopify://collections/colecao-life-urban",
-            "btn1_bg": "#92AEAD",
+            "btn1_bg": "#92aead",
             "btn1_text": "#ffffff",
             "btn2_bg": "#ffffff",
             "btn2_text": "#0f0f0f",
@@ -536,7 +536,7 @@
           "type": "badge",
           "settings": {
             "icon": "card",
-            "text": "Parcele em até 6x sem juros"
+            "text": "Parcele em até 5x sem juros"
           }
         }
       },
