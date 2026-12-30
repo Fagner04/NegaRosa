@@ -38,6 +38,9 @@
             {%- if lp.featured_image != blank -%}
               <img src="{{ lp.featured_image | image_url: width: 300 }}" alt="{{ lp.title | escape }}" width="300" height="300" loading="lazy">
             {%- endif -%}
+            <span class="look-item__view" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
+            </span>
           </a>
           <div class="look-item__info">
             <span class="look-item__title">{{ lp.title }}</span>
@@ -123,17 +126,57 @@
   .look-list { display: flex; flex-direction: column; gap: 10px; }
   .look-item {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px;
+    align-items: stretch;
+    gap: 0;
+    padding: 14px 0 14px 18px;
     border: none;
-    border-radius: 12px;
+    border-radius: 22px;
     background: var(--color-bg, #fff);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    position: relative;
   }
-  .look-item__img { width: 92px; min-height: 104px; height: auto; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: var(--color-bg-secondary); align-self: stretch; display: flex; }
+  /* Foto preenche toda a lateral direita com recorte curvo (estilo referência) */
+  .look-item__img {
+    width: 112px;
+    min-height: 132px;
+    align-self: stretch;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    background: #1a1a1a;
+    margin-left: -14px;
+  }
+  .look-item__img::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: -24px;
+    bottom: -24px;
+    width: 52px;
+    background: var(--color-bg, #fff);
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+  }
   .look-item__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .look-item__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .look-item__view {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.78);
+    color: #fff;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .look-item__info { flex: 1; min-width: 0; padding-right: 22px; display: flex; flex-direction: column; gap: 8px; }
   .look-item__title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .look-item__price { font-size: 13px; font-weight: 600; color: #7F1D1D; }
   /* Reaproveita o visual do produto principal (size-grid/size-button).
@@ -216,28 +259,31 @@
   }
   {% endif %}
   .look-add {
+    align-self: flex-start;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background: #111;
-    border: 1px solid #111;
-    color: #fff;
+    margin-top: 2px;
+    background: var(--color-button-bg, var(--color-primary, #111));
+    border: 1px solid var(--color-button-bg, var(--color-primary, #111));
+    color: var(--color-button-text, #fff);
     border-radius: 999px;
-    padding: 10px 18px;
-    font-size: 12px;
+    padding: 8px 16px;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
-    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     white-space: nowrap;
   }
   .look-add:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-    background: #000;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    opacity: 0.92;
   }
   .look-add:active:not(:disabled) { transform: scale(0.97); }
   .look-add:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -284,10 +330,13 @@
   }
   @media (max-width: 480px) {
     .look-card { padding: var(--space-3); }
-    .look-item { flex-wrap: wrap; }
-    .look-item__img { width: 56px; min-height: 64px; height: auto; }
-    .look-item__info { flex: 1 1 calc(100% - 66px); }
-    .look-add { flex: 1 1 100%; padding: 10px; }
+    .look-item { padding: 12px 0 12px 14px; border-radius: 18px; }
+    .look-item__img { width: 84px; min-height: 116px; margin-left: -10px; }
+    .look-item__img::before { left: -20px; width: 40px; }
+    .look-item__view { right: 7px; bottom: 7px; width: 26px; height: 26px; }
+    .look-item__info { padding-right: 18px; }
+    .look-item .size-button { height: 28px; min-width: 40px; padding: 0 10px; }
+    .look-add { padding: 7px 14px; }
   }
 </style>
 
