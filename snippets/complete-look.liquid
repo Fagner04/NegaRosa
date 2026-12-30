@@ -34,13 +34,10 @@
         {%- if lp_def == nil -%}{%- assign lp_def = lp.variants.first -%}{%- endif -%}
         {%- capture lp_stock -%}{%- for v in lp.variants -%}{% unless forloop.first %},{% endunless %}"{{ v.id }}":{"q":{{ v.inventory_quantity | default: 0 }},"p":"{{ v.inventory_policy }}","m":{% if v.inventory_management %}1{% else %}0{% endif %}}{%- endfor -%}{%- endcapture -%}
         <div class="look-item" data-look-item data-handle="{{ lp.handle }}" data-color-idx="{{ lp_color_idx }}" data-size-idx="{{ lp_size_idx }}" data-stock='{ {{ lp_stock }} }'>
-          <a class="look-item__img" href="{{ lp.url }}">
+          <a class="look-item__img" href="{{ lp.url }}" aria-label="Ver {{ lp.title | escape }}">
             {%- if lp.featured_image != blank -%}
-              <img src="{{ lp.featured_image | image_url: width: 300 }}" alt="{{ lp.title | escape }}" width="300" height="300" loading="lazy">
+              <img src="{{ lp.featured_image | image_url: width: 600 }}" alt="{{ lp.title | escape }}" width="600" height="600" loading="lazy">
             {%- endif -%}
-            <span class="look-item__view" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
-            </span>
           </a>
           <div class="look-item__info">
             <span class="look-item__title">{{ lp.title }}</span>
@@ -109,15 +106,17 @@
 
 <style>
   .look-card {
-    /* Tokens do componente (derivados do tema — zero hardcode de marca) */
-    --look-surface: var(--color-bg, #fff);
-    --look-ink: #111;
-    --look-muted: #6b7280;
-    --look-border: #e5e7eb;
-    --look-radius: 24px;
-    --look-accent: var(--color-button-bg, var(--color-primary, #111));
-    --look-accent-text: var(--color-button-text, #fff);
-    --look-shadow: 0 8px 28px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+    /* Tokens do componente — fundo escuro + moldura clara, sem hardcode de marca */
+    --look-bg: #1b2634;
+    --look-frame: rgba(255, 255, 255, 0.9);
+    --look-text: #fff;
+    --look-muted: rgba(255, 255, 255, 0.72);
+    --look-pill-bg: rgba(255, 255, 255, 0.08);
+    --look-pill-border: rgba(255, 255, 255, 0.3);
+    --look-radius: 22px;
+    --look-cta-bg: #fff;
+    --look-cta-text: #111;
+    --look-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
     margin-top: var(--space-4);
     padding: 0;
     border: none;
@@ -130,84 +129,62 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin: 0 0 var(--space-3);
-    color: var(--look-ink);
+    color: #111;
   }
   .look-list { display: flex; flex-direction: column; gap: 12px; }
-  /* Card pílula: conteúdo à esquerda, foto curva à direita, CTA no rodapé */
+  /* Card escuro com foto fundindo-se à direita e moldura branca (modelo referência) */
   .look-item {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 116px;
     grid-template-rows: auto auto;
-    grid-template-areas:
-      "info media"
-      "cta  media";
-    column-gap: 12px;
-    row-gap: 10px;
-    padding: 16px 0 16px 20px;
-    border: none;
+    row-gap: 12px;
+    position: relative;
+    isolation: isolate;
+    padding: 18px 20px;
+    border: 1px solid var(--look-frame);
     border-radius: var(--look-radius);
-    background: var(--look-surface);
+    background: var(--look-bg);
     box-shadow: var(--look-shadow);
     overflow: hidden;
   }
   .look-item__img {
-    grid-area: media;
-    position: relative;
-    display: flex;
-    width: 100%;
-    height: 100%;
-    background: #1a1a1a;
-  }
-  /* Recorte curvo: o branco avança sobre a foto em arco, como na referência */
-  .look-item__img::before {
-    content: '';
     position: absolute;
-    left: -30px;
-    top: -24px;
-    bottom: -24px;
-    width: 60px;
-    background: var(--look-surface);
-    border-radius: 50%;
-    z-index: 1;
-    pointer-events: none;
+    inset: 0 0 0 auto;
+    width: 64%;
+    z-index: 0;
+    display: flex;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 46%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 46%);
   }
   .look-item__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .look-item__view {
+  /* Degradê de legibilidade sobre a transição foto/fundo */
+  .look-item::after {
+    content: '';
     position: absolute;
-    right: 10px;
-    bottom: 10px;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(17, 17, 17, 0.82);
-    color: #fff;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--look-bg) 0%, rgba(27, 38, 52, 0.82) 38%, transparent 72%);
   }
   .look-item__info {
-    grid-area: info;
+    grid-row: 1;
+    position: relative;
+    z-index: 2;
     min-width: 0;
+    max-width: 74%;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-right: 4px;
   }
   .look-item__title {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: -0.01em;
-    color: var(--look-ink);
+    color: var(--look-text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .look-item__price { font-size: 13px; font-weight: 700; color: #7F1D1D; }
-  /* Reaproveita o visual do produto principal (size-grid/size-button).
-     Fallback escopado caso o CSS do main-product mude. */
+  .look-item__price { font-size: 14px; font-weight: 700; color: var(--look-text); }
   .look-item .option-selector__label {
     font-size: 11px;
     font-weight: 700;
@@ -218,7 +195,7 @@
   }
   .look-item .option-selector__selected {
     font-weight: 800;
-    color: var(--look-ink);
+    color: var(--look-text);
   }
   .look-item .size-grid {
     display: flex;
@@ -233,30 +210,33 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--look-border);
+    border: 1px solid var(--look-pill-border);
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
     transition: all var(--transition-fast);
-    background: var(--look-surface);
-    color: var(--look-ink);
+    background: var(--look-pill-bg);
+    color: var(--look-text);
     cursor: pointer;
     position: relative;
   }
-  .look-item .size-button:hover:not(.active):not(.unavailable) { border-color: var(--look-ink); }
+  .look-item .size-button:hover:not(.active):not(.unavailable) {
+    border-color: var(--look-text);
+    background: rgba(255, 255, 255, 0.16);
+  }
   .look-item .size-button.active {
-    border-color: var(--look-ink);
-    background-color: var(--look-ink);
-    color: var(--look-surface);
+    border-color: var(--look-text);
+    background-color: var(--look-text);
+    color: #111;
   }
   /* Esgotado: sinal duplo (borda tracejada + texto riscado), sem riscos diagonais */
   .look-item .size-button.unavailable {
     opacity: 1;
-    background-color: #f8f8fa;
-    border: 1px dashed #e2e2e7;
-    color: #b0b0b8;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.4);
     text-decoration: line-through;
-    text-decoration-color: #c8c8ce;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
   }
   .look-item .size-button.unavailable::after { display: none !important; }
   .look-item [data-look-opt="color"] .size-button.unavailable { cursor: not-allowed; }
@@ -281,37 +261,37 @@
   }
   {% endif %}
   .look-add {
-    grid-area: cta;
+    grid-row: 2;
     justify-self: start;
-    align-self: end;
+    position: relative;
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background: var(--look-accent);
-    border: 1px solid var(--look-accent);
-    color: var(--look-accent-text);
+    background: var(--look-cta-bg);
+    border: 1px solid var(--look-cta-bg);
+    color: var(--look-cta-text);
     border-radius: 999px;
-    padding: 8px 18px;
+    padding: 9px 20px;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     white-space: nowrap;
   }
   .look-add:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-    opacity: 0.92;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
+    opacity: 0.94;
   }
   .look-add:active:not(:disabled) { transform: scale(0.97); }
   .look-add:disabled { opacity: 0.5; cursor: not-allowed; }
-  .look-add.added { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .look-add.added { background: #15803d; border-color: #15803d; color: #fff; }
   .look-item a:focus-visible,
-  .look-item button:focus-visible { outline: 2px solid var(--look-ink); outline-offset: 2px; }
+  .look-item button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     .look-add, .look-item .size-button { transition: none; }
   }
@@ -356,16 +336,13 @@
     transform: translateX(-50%) translateY(0);
   }
   @media (max-width: 480px) {
-    .look-item {
-      grid-template-columns: minmax(0, 1fr) 92px;
-      padding: 14px 0 14px 16px;
-      border-radius: 20px;
-    }
-    .look-item__img::before { left: -24px; width: 48px; }
-    .look-item__view { right: 7px; bottom: 7px; width: 28px; height: 28px; }
-    .look-item__title { font-size: 14px; }
-    .look-item .size-button { height: 28px; min-width: 40px; padding: 0 10px; }
-    .look-add { padding: 7px 14px; }
+    .look-item { padding: 16px; border-radius: 18px; }
+    .look-item__img { width: 72%; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 62%); mask-image: linear-gradient(to right, transparent 0%, #000 62%); }
+    .look-item::after { background: linear-gradient(90deg, var(--look-bg) 0%, rgba(27, 38, 52, 0.9) 52%, rgba(27, 38, 52, 0.25) 100%); }
+    .look-item__info { max-width: 100%; }
+    .look-item__title { font-size: 15px; }
+    .look-item .size-button { height: 30px; min-width: 40px; padding: 0 10px; }
+    .look-add { padding: 8px 16px; }
   }
 </style>
 
