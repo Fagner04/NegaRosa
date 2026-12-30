@@ -1979,11 +1979,12 @@
             {%- endfor -%}
           {%- endif -%}
 
-          <!-- Card de ações: tabela de medidas -->
+          <!-- Card de ações: tabela de medidas + cálculo de frete -->
           <div class="product-info__action-cards">
             {%- if section.settings.size_guide_enabled -%}
               {%- render 'size-guide-modal', product: product -%}
             {%- endif -%}
+            {%- render 'frete-popup', product: product -%}
           </div>
 
           <!-- Quantity + Buy (lado a lado no desktop) -->
@@ -2010,9 +2011,6 @@
 
           <!-- Monte o Look (só aparece se o metafield custom.complete_o_look estiver preenchido) -->
           {%- render 'complete-look', product: product -%}
-
-          <!-- Widget de Frete (movido para logo abaixo do botão Adicionar à Sacola) -->
-          {%- render 'frete-calculator', product: product -%}
 
           <!-- Card frete/devolução (padrão EmporioBody) -->
           {%- render 'shipping-info' -%}
