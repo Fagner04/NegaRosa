@@ -490,6 +490,23 @@
         "id": "frete_badge_texto",
         "label": "Texto do badge",
         "default": "Primeira troca grátis"
+      },
+      {
+        "type": "header",
+        "content": "Card de frete da página do produto"
+      },
+      {
+        "type": "checkbox",
+        "id": "shipping_info_melhor_envio_ativo",
+        "label": "Mostrar selo Melhor Envio no card de frete",
+        "info": "Exibe o logo do Melhor Envio ao lado dos Correios na linha 'Enviado pelos'.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "shipping_info_melhor_envio_label",
+        "label": "Texto alternativo do selo Melhor Envio",
+        "default": "Melhor Envio"
       }
     ]
   },

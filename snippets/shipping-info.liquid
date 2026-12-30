@@ -16,6 +16,10 @@
   <p class="si-sub">
     <span>Enviado pelos</span>
     <img src="//cdn.shopify.com/s/files/1/0624/5040/1530/files/266.webp?v=1652577922" width="97" height="20" alt="Correios" loading="lazy">
+    {%- if settings.shipping_info_melhor_envio_ativo -%}
+      <span class="si-separator" aria-hidden="true">•</span>
+      <img class="si-me-logo" src="{{ 'melhor-envio-logo.svg' | asset_url }}" width="52" height="24" alt="{{ settings.shipping_info_melhor_envio_label | default: 'Melhor Envio' | escape }}" loading="lazy">
+    {%- endif -%}
   </p>
   <div class="si-row">
     <svg class="si-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="16" viewBox="0 0 14 12" aria-hidden="true"><path fill="#6c6c6c" d="M2.474 7.2h7.225a2.7 2.7 0 1 0 0-5.4H7V.6h2.7a3.9 3.9 0 1 1 0 7.8H2.473l2.45 2.389-.839.859L.14 7.8l3.945-3.848.838.859L2.473 7.2z"></path></svg>
@@ -69,7 +73,10 @@
     color: #6c6c6c;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 5px;
   }
   .si-sub img { display: block; }
+  .si-sub .si-separator { color: #b0b0b0; }
+  .si-sub .si-me-logo { width: 52px; height: 24px; object-fit: contain; }
 </style>
