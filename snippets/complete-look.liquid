@@ -8,20 +8,9 @@
 {%- assign look_products = product.metafields.custom.complete_o_look.value | default: product.metafields.custom.complete_o_look -%}
 {%- if look_products != blank and look_products.size > 0 -%}
 
-<div class="look-card" data-look-card id="LookCard">
-  <div class="look-card__header">
-    <h3 class="look-card__title">
-      Monte o look
-      <span class="look-card__count">{{ look_products.size }}</span>
-    </h3>
-    <button type="button" class="look-card__close" data-look-close aria-expanded="true" aria-controls="LookCardList" aria-label="Fechar Monte o look" title="Fechar">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="16" height="16" aria-hidden="true">
-        <line x1="5" y1="5" x2="15" y2="15"></line>
-        <line x1="15" y1="5" x2="5" y2="15"></line>
-      </svg>
-    </button>
-  </div>
-  <div class="look-list" id="LookCardList">
+<div class="look-card" data-look-card>
+  <h3 class="look-card__title">Monte o look</h3>
+  <div class="look-list">
     {%- for lp in look_products -%}
       {%- if lp.title != blank -%}
         {%- assign lp_color_idx = nil -%}
@@ -51,13 +40,8 @@
             {%- endif -%}
           </a>
           <div class="look-item__info">
-            <div class="look-item__head">
-              <div class="look-item__headings">
-                <span class="look-item__title">{{ lp.title }}</span>
-                <span class="look-item__price">{{ lp.price | money }}</span>
-              </div>
-              <button type="button" class="look-add" data-look-add="{{ lp_def.id }}">Adicionar</button>
-            </div>
+            <span class="look-item__title">{{ lp.title }}</span>
+            <span class="look-item__price">{{ lp.price | money }}</span>
 
             {%- comment -%} 1) TAMANHO primeiro {%- endcomment -%}
             {%- if lp_size_idx != nil -%}
@@ -113,194 +97,103 @@
               </div>
             {%- endif -%}
           </div>
+          <button type="button" class="look-add" data-look-add="{{ lp_def.id }}">Adicionar</button>
         </div>
       {%- endif -%}
     {%- endfor -%}
   </div>
 </div>
 
-<button type="button" class="look-reopen" data-look-reopen aria-expanded="false" aria-controls="LookCard" hidden>
-  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="15" height="15" aria-hidden="true">
-    <path d="M4 6h12M4 10h12M4 14h8"></path>
-  </svg>
-  <span>Monte o look</span>
-  <span class="look-reopen__count">{{ look_products.size }}</span>
-</button>
-
 <style>
   .look-card {
     margin-top: var(--space-4);
-    padding: 18px;
-    border: 1px solid #ececef;
-    border-radius: 18px;
-    background: #fff;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
-  }
-  .look-card__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
+    padding: var(--space-4);
+    border: none;
+    border-radius: 16px;
+    background: var(--color-bg, #fff);
+    box-shadow: none;
   }
   .look-card__title {
+    font-size: var(--font-size-base);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 var(--space-3);
+  }
+  .look-list { display: flex; flex-direction: column; gap: 10px; }
+  .look-item {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    margin: 0;
-    color: #111;
+    gap: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    background: var(--color-bg, #fff);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
   }
-  .look-card__count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: #f2f2f4;
-    color: #55555c;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0;
-  }
-  .look-card__close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border: 1px solid #e8e8ec;
-    border-radius: 50%;
-    background: #fafafa;
-    color: #55555c;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    flex-shrink: 0;
-  }
-  .look-card__close:hover { background: #111; border-color: #111; color: #fff; }
-  .look-card.is-closed { display: none; }
-  .look-reopen {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: var(--space-4);
-    padding: 9px 16px;
-    border: 1px solid #e8e8ec;
-    border-radius: 999px;
-    background: #fff;
-    color: #111;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  .look-reopen[hidden] { display: none; }
-  .look-reopen:hover { background: #111; color: #fff; }
-  .look-reopen__count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: #f2f2f4;
-    color: #55555c;
-    font-size: 11px;
-  }
-  .look-reopen:hover .look-reopen__count { background: rgba(255, 255, 255, 0.18); color: #fff; }
-  .look-list { display: flex; flex-direction: column; gap: 12px; }
-  .look-item {
-    display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
-    gap: 14px;
-    padding: 12px;
-    border: 1px solid #f0f0f2;
-    border-radius: 14px;
-    background: #fcfcfd;
-  }
-  .look-item__img {
-    width: 92px;
-    height: 112px;
-    border-radius: 10px;
-    overflow: hidden;
-    flex-shrink: 0;
-    background: #f5f5f7;
-    border: 1px solid #eeeef0;
-    align-self: start;
-  }
-  .look-item__img img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .look-item__info { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-  .look-item__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  .look-item__headings { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .look-item__title { font-size: 13px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .look-item__price { font-size: 13px; font-weight: 700; color: #7F1D1D; }
-  /* Pills alinhadas ao seletor principal, com estado esgotado discreto (sem riscos diagonais) */
+  .look-item__img { width: 92px; min-height: 104px; height: auto; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: var(--color-bg-secondary); align-self: stretch; display: flex; }
+  .look-item__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .look-item__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .look-item__title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .look-item__price { font-size: 13px; font-weight: 600; color: #7F1D1D; }
+  /* Reaproveita o visual do produto principal (size-grid/size-button).
+     Fallback escopado caso o CSS do main-product mude. */
   .look-item .option-selector__label {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #6c6c72;
     display: flex;
     justify-content: flex-start;
     gap: 4px;
   }
   .look-item .option-selector__selected {
-    font-weight: 700;
-    color: #111;
+    font-weight: 400;
+    color: var(--color-text-light);
     text-transform: none;
-    letter-spacing: 0;
   }
   .look-item .size-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 6px;
+    gap: 6px;
   }
   .look-item .size-button {
-    height: 34px;
-    min-width: 46px;
-    padding: 0 14px;
+    height: 30px;
+    min-width: 48px;
+    padding: 0 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #e2e2e6;
-    border-radius: 999px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
     font-size: 12px;
-    font-weight: 600;
-    transition: all 0.2s ease;
+    font-weight: 700;
+    transition: all var(--transition-fast);
     background: #fff;
-    color: #111;
     cursor: pointer;
     position: relative;
   }
-  .look-item .size-button:hover:not(.active):not(.unavailable) { border-color: #111; }
   .look-item .size-button.active {
     border-color: #111;
     background-color: #111;
     color: #fff;
   }
   .look-item .size-button.unavailable {
-    opacity: 1;
-    background-color: #f6f6f8;
-    border: 1px dashed #e0e0e4;
-    color: #b4b4ba;
-    text-decoration: line-through;
-    text-decoration-color: #c8c8ce;
-    cursor: default;
+    opacity: 0.45;
+    background-color: #fff;
+    color: #a3a3a3;
+    position: relative;
   }
-  .look-item .size-button.unavailable::after { display: none !important; }
-  .look-item .size-button.active.unavailable::after { display: none !important; }
+  .look-item .size-button.unavailable::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    top: 50%;
+    height: 1px;
+    background: #d4d4d4;
+    transform: rotate(-18deg);
+    pointer-events: none;
+  }
   .look-item [data-look-opt="color"] .size-button.unavailable { cursor: not-allowed; }
   /* Selo "última" — variante com 1 unidade no estoque */
   {% if settings.product_show_last_badge %}
@@ -328,16 +221,16 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 36px;
     background: #111;
     border: 1px solid #111;
     color: #fff;
     border-radius: 999px;
-    padding: 0 16px;
+    padding: 10px 18px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.02em;
     cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
     transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
     white-space: nowrap;
   }
@@ -349,8 +242,6 @@
   .look-add:active:not(:disabled) { transform: scale(0.97); }
   .look-add:disabled { opacity: 0.5; cursor: not-allowed; }
   .look-add.added { background: #16a34a; border-color: #16a34a; color: #fff; }
-  .look-card button:focus-visible,
-  .look-reopen:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
   /* Efeito voando p/ sacola */
   .nr-fly-img {
     position: fixed;
@@ -392,14 +283,11 @@
     transform: translateX(-50%) translateY(0);
   }
   @media (max-width: 480px) {
-    .look-card { padding: 14px; border-radius: 14px; }
-    .look-item { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 10px; }
-    .look-item__img { width: 72px; height: 88px; }
-    .look-item .size-button { height: 32px; min-width: 42px; padding: 0 12px; }
-    .look-add { height: 34px; padding: 0 14px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .look-add, .look-card__close, .look-item .size-button { transition: none; }
+    .look-card { padding: var(--space-3); }
+    .look-item { flex-wrap: wrap; }
+    .look-item__img { width: 56px; min-height: 64px; height: auto; }
+    .look-item__info { flex: 1 1 calc(100% - 66px); }
+    .look-add { flex: 1 1 100%; padding: 10px; }
   }
 </style>
 
@@ -407,28 +295,6 @@
 (function () {
   if (window.__nrLookBound) return;
   window.__nrLookBound = true;
-
-  // Fechar / reabrir o card (estado mantido na sessão)
-  var lookCard = document.querySelector('[data-look-card]');
-  var lookReopen = document.querySelector('[data-look-reopen]');
-  var LOOK_CLOSED_KEY = 'nrLookCardClosed';
-  function setLookOpen(open) {
-    if (!lookCard || !lookReopen) return;
-    lookCard.classList.toggle('is-closed', !open);
-    lookReopen.hidden = open;
-    var closeBtn = lookCard.querySelector('[data-look-close]');
-    if (closeBtn) closeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    lookReopen.setAttribute('aria-expanded', open ? 'true' : 'false');
-    try { sessionStorage.setItem(LOOK_CLOSED_KEY, open ? '0' : '1'); } catch (e) {}
-  }
-  if (lookCard && lookReopen) {
-    var closeBtn = lookCard.querySelector('[data-look-close]');
-    if (closeBtn) closeBtn.addEventListener('click', function () { setLookOpen(false); });
-    lookReopen.addEventListener('click', function () { setLookOpen(true); });
-    var savedClosed = false;
-    try { savedClosed = sessionStorage.getItem(LOOK_CLOSED_KEY) === '1'; } catch (e) {}
-    setLookOpen(!savedClosed);
-  }
 
   var prodCache = {};
   function getProd(handle, cb) {
@@ -501,13 +367,6 @@
     resolveVariant(item, p);
   }
 
-  function updateLookImage(item, variant) {
-    if (!variant || !variant.featured_image || !variant.featured_image.src) return;
-    var img = item.querySelector('.look-item__img img');
-    if (!img || img.getAttribute('src') === variant.featured_image.src) return;
-    img.src = variant.featured_image.src;
-  }
-
   function resolveVariant(item, p) {
     var cIdx = parseInt(item.getAttribute('data-color-idx'), 10);
     var sIdx = parseInt(item.getAttribute('data-size-idx'), 10);
@@ -527,7 +386,6 @@
       }
     }
     var best = match || fallback;
-    updateLookImage(item, best);
     var add = item.querySelector('[data-look-add]');
     if (add && best) {
       add.setAttribute('data-look-add', best.id);
