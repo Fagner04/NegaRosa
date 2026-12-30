@@ -109,11 +109,19 @@
 
 <style>
   .look-card {
+    /* Tokens do componente (derivados do tema — zero hardcode de marca) */
+    --look-surface: var(--color-bg, #fff);
+    --look-ink: #111;
+    --look-muted: #6b7280;
+    --look-border: #e5e7eb;
+    --look-radius: 24px;
+    --look-accent: var(--color-button-bg, var(--color-primary, #111));
+    --look-accent-text: var(--color-button-text, #fff);
+    --look-shadow: 0 8px 28px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
     margin-top: var(--space-4);
-    padding: var(--space-4);
+    padding: 0;
     border: none;
-    border-radius: 16px;
-    background: var(--color-bg, #fff);
+    background: transparent;
     box-shadow: none;
   }
   .look-card__title {
@@ -122,39 +130,43 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin: 0 0 var(--space-3);
+    color: var(--look-ink);
   }
-  .look-list { display: flex; flex-direction: column; gap: 10px; }
+  .look-list { display: flex; flex-direction: column; gap: 12px; }
+  /* Card pílula: conteúdo à esquerda, foto curva à direita, CTA no rodapé */
   .look-item {
-    display: flex;
-    align-items: stretch;
-    gap: 0;
-    padding: 14px 0 14px 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 116px;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "info media"
+      "cta  media";
+    column-gap: 12px;
+    row-gap: 10px;
+    padding: 16px 0 16px 20px;
     border: none;
-    border-radius: 22px;
-    background: var(--color-bg, #fff);
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+    border-radius: var(--look-radius);
+    background: var(--look-surface);
+    box-shadow: var(--look-shadow);
     overflow: hidden;
-    position: relative;
   }
-  /* Foto preenche toda a lateral direita com recorte curvo (estilo referência) */
   .look-item__img {
-    width: 112px;
-    min-height: 132px;
-    align-self: stretch;
-    flex-shrink: 0;
+    grid-area: media;
     position: relative;
     display: flex;
+    width: 100%;
+    height: 100%;
     background: #1a1a1a;
-    margin-left: -14px;
   }
+  /* Recorte curvo: o branco avança sobre a foto em arco, como na referência */
   .look-item__img::before {
     content: '';
     position: absolute;
-    left: -26px;
+    left: -30px;
     top: -24px;
     bottom: -24px;
-    width: 52px;
-    background: var(--color-bg, #fff);
+    width: 60px;
+    background: var(--look-surface);
     border-radius: 50%;
     z-index: 1;
     pointer-events: none;
@@ -168,75 +180,85 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    background: rgba(20, 20, 20, 0.78);
+    background: rgba(17, 17, 17, 0.82);
     color: #fff;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
   }
-  .look-item__info { flex: 1; min-width: 0; padding-right: 22px; display: flex; flex-direction: column; gap: 8px; }
-  .look-item__title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .look-item__price { font-size: 13px; font-weight: 600; color: #7F1D1D; }
+  .look-item__info {
+    grid-area: info;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+  }
+  .look-item__title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--look-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .look-item__price { font-size: 13px; font-weight: 700; color: #7F1D1D; }
   /* Reaproveita o visual do produto principal (size-grid/size-button).
      Fallback escopado caso o CSS do main-product mude. */
   .look-item .option-selector__label {
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--look-muted);
     display: flex;
     justify-content: flex-start;
     gap: 4px;
   }
   .look-item .option-selector__selected {
-    font-weight: 400;
-    color: var(--color-text-light);
-    text-transform: none;
+    font-weight: 800;
+    color: var(--look-ink);
   }
   .look-item .size-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    margin-top: 6px;
   }
   .look-item .size-button {
     height: 30px;
-    min-width: 48px;
+    min-width: 44px;
     padding: 0 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
+    border: 1px solid var(--look-border);
+    border-radius: 999px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     transition: all var(--transition-fast);
-    background: #fff;
+    background: var(--look-surface);
+    color: var(--look-ink);
     cursor: pointer;
     position: relative;
   }
+  .look-item .size-button:hover:not(.active):not(.unavailable) { border-color: var(--look-ink); }
   .look-item .size-button.active {
-    border-color: #111;
-    background-color: #111;
-    color: #fff;
+    border-color: var(--look-ink);
+    background-color: var(--look-ink);
+    color: var(--look-surface);
   }
+  /* Esgotado: sinal duplo (borda tracejada + texto riscado), sem riscos diagonais */
   .look-item .size-button.unavailable {
-    opacity: 0.45;
-    background-color: #fff;
-    color: #a3a3a3;
-    position: relative;
+    opacity: 1;
+    background-color: #f8f8fa;
+    border: 1px dashed #e2e2e7;
+    color: #b0b0b8;
+    text-decoration: line-through;
+    text-decoration-color: #c8c8ce;
   }
-  .look-item .size-button.unavailable::after {
-    content: '';
-    position: absolute;
-    left: -2px;
-    right: -2px;
-    top: 50%;
-    height: 1px;
-    background: #d4d4d4;
-    transform: rotate(-18deg);
-    pointer-events: none;
-  }
+  .look-item .size-button.unavailable::after { display: none !important; }
   .look-item [data-look-opt="color"] .size-button.unavailable { cursor: not-allowed; }
   /* Selo "última" — variante com 1 unidade no estoque */
   {% if settings.product_show_last_badge %}
@@ -259,21 +281,21 @@
   }
   {% endif %}
   .look-add {
-    align-self: flex-start;
-    flex-shrink: 0;
+    grid-area: cta;
+    justify-self: start;
+    align-self: end;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    margin-top: 2px;
-    background: var(--color-button-bg, var(--color-primary, #111));
-    border: 1px solid var(--color-button-bg, var(--color-primary, #111));
-    color: var(--color-button-text, #fff);
+    background: var(--look-accent);
+    border: 1px solid var(--look-accent);
+    color: var(--look-accent-text);
     border-radius: 999px;
-    padding: 8px 16px;
+    padding: 8px 18px;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
@@ -288,6 +310,11 @@
   .look-add:active:not(:disabled) { transform: scale(0.97); }
   .look-add:disabled { opacity: 0.5; cursor: not-allowed; }
   .look-add.added { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .look-item a:focus-visible,
+  .look-item button:focus-visible { outline: 2px solid var(--look-ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .look-add, .look-item .size-button { transition: none; }
+  }
   /* Efeito voando p/ sacola */
   .nr-fly-img {
     position: fixed;
@@ -329,12 +356,14 @@
     transform: translateX(-50%) translateY(0);
   }
   @media (max-width: 480px) {
-    .look-card { padding: var(--space-3); }
-    .look-item { padding: 12px 0 12px 14px; border-radius: 18px; }
-    .look-item__img { width: 84px; min-height: 116px; margin-left: -10px; }
-    .look-item__img::before { left: -20px; width: 40px; }
-    .look-item__view { right: 7px; bottom: 7px; width: 26px; height: 26px; }
-    .look-item__info { padding-right: 18px; }
+    .look-item {
+      grid-template-columns: minmax(0, 1fr) 92px;
+      padding: 14px 0 14px 16px;
+      border-radius: 20px;
+    }
+    .look-item__img::before { left: -24px; width: 48px; }
+    .look-item__view { right: 7px; bottom: 7px; width: 28px; height: 28px; }
+    .look-item__title { font-size: 14px; }
     .look-item .size-button { height: 28px; min-width: 40px; padding: 0 10px; }
     .look-add { padding: 7px 14px; }
   }
