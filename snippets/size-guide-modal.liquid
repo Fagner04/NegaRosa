@@ -292,6 +292,12 @@
   }
 
   /* Abas + tabelas */
+  size-guide-modal .sg-category-title {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111;
+  }
   size-guide-modal .sg-tabs {
     display: flex;
     gap: 8px;
@@ -518,6 +524,7 @@
       }
       raw.categories.forEach(function(cat, ci) {
         html += '<div class="sg-table-wrap' + (ci === 0 ? ' active' : '') + '" data-sg-table="' + ci + '">';
+        if (raw.categories.length === 1 && cat.name) html += '<h3 class="sg-category-title">' + escapeHtml(cat.name) + '</h3>';
         html += '<div class="sg-table-scroll">';
         html += '<table class="sg-table">';
         if (cat.headers && cat.headers.length) {

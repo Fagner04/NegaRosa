@@ -665,6 +665,13 @@
   -webkit-overflow-scrolling: touch;
 }
 
+.qa-sg__body .sg-category-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text, #111);
+}
+
 .qa-sg__body .sg-tabs {
   display: flex;
   gap: 8px;

@@ -944,6 +944,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       raw.categories.forEach(function (cat, ci) {
         html += '<div class="sg-table-wrap' + (ci === 0 ? ' active' : '') + '" data-qa-sg-table="' + ci + '">';
+        if (raw.categories.length === 1 && cat.name) html += '<h3 class="sg-category-title">' + esc(cat.name) + '</h3>';
         html += '<div class="sg-table-scroll">';
         html += '<table class="sg-table">';
         if (cat.headers && cat.headers.length) {
