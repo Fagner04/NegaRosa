@@ -72,7 +72,9 @@
             {%- endif -%}
 
             <div class="category-card__overlay-content">
-              <h3 class="category-card__title">{{ block.settings.title | default: 'Categoria' }}</h3>
+              {%- if block.settings.title != blank -%}
+                <h3 class="category-card__title">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
               <span class="category-card__cta" style="background-color: {{ block.settings.btn_bg | default: '#ffffff' }}; color: {{ block.settings.btn_text_color | default: '#111111' }};">
                 {{ block.settings.cta_text | default: 'Ver mais' }}
               </span>
@@ -184,7 +186,7 @@ if (document.readyState === 'loading'){
           "type": "text",
           "id": "title",
           "label": "Título",
-          "default": "Categoria"
+          "info": "Se vazio, o título não é exibido no card."
         },
         {
           "type": "text",
