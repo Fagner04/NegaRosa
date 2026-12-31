@@ -40,10 +40,9 @@
         },
         "slide-1": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_c98ea02039c59e5e.jpg",
-            "image_mobile": "shopify://shop_images/Gemini_Generated_Image_99b7b0b1fe80c6eb.jpg",
+            "image": "shopify://shop_images/banner_desktop_2400x1125_svg.png",
+            "image_mobile": "shopify://shop_images/banner_mobile_900x1650_svg.png",
             "tag": "",
             "title": "",
             "subtitle": "",
@@ -67,6 +66,7 @@
         },
         "slide-2": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Banner_site_oficial.svg",
             "image_mobile": "shopify://shop_images/MOBILE_900_x_1650_px_1.svg",
@@ -131,7 +131,7 @@
         "hide_content_mobile": false,
         "show_buttons_mobile": true,
         "mobile_ratio": "custom",
-        "mobile_custom_height": 85,
+        "mobile_custom_height": 75,
         "btn_bg_color": "#f287b5",
         "btn_text_color": "#ffffff",
         "btn_gradient": false,
