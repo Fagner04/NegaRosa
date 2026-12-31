@@ -40,6 +40,7 @@
         },
         "slide-1": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/banner.jpg",
             "image_mobile": "shopify://shop_images/MOBILE_900_x_1650_px_1.svg",
@@ -66,7 +67,6 @@
         },
         "slide-2": {
           "type": "slide",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Banner_site_oficial.svg",
             "image_mobile": "shopify://shop_images/MOBILE_900_x_1650_px_1.svg",
