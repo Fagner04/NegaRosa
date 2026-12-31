@@ -200,7 +200,7 @@
         "cat-1": {
           "type": "category",
           "settings": {
-            "title": "Moda masculina",
+            "title": "",
             "badge": "",
             "image": "shopify://shop_images/masc.jpg",
             "image_2": "shopify://shop_images/masc.jpg",
