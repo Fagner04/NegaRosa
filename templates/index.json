@@ -40,6 +40,7 @@
         },
         "slide-1": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_c98ea02039c59e5e.jpg",
             "image_mobile": "shopify://shop_images/Gemini_Generated_Image_99b7b0b1fe80c6eb.jpg",
@@ -66,7 +67,6 @@
         },
         "slide-2": {
           "type": "slide",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Banner_site_oficial.svg",
             "image_mobile": "shopify://shop_images/MOBILE_900_x_1650_px_1.svg",
