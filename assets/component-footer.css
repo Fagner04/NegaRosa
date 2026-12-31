@@ -691,4 +691,19 @@ a.footer__contact-value:hover { color: var(--footer-heading, #9D5A5A); opacity: 
 .footer__connect-modal-btn { background: #111; color: #fff; border: 0; border-radius: 10px; padding: 12px 24px; font-weight: 600; cursor: pointer; transition: transform .15s ease, background .2s ease; }
 .footer__connect-modal-btn:hover { background: #000; transform: translateY(-1px); }
 
+.footer__developer {
+  font-size: var(--font-size-xs);
+  color: var(--footer-text, rgba(255,255,255,0.7));
+  text-align: center;
+}
+.footer__developer a {
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+.footer__developer a:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
 
