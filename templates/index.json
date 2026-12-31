@@ -215,7 +215,7 @@
         "cat-2": {
           "type": "category",
           "settings": {
-            "title": "shorts",
+            "title": "",
             "badge": "",
             "image": "shopify://shop_images/horts.jpg",
             "link": "shopify://collections/shorts",
