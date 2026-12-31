@@ -229,7 +229,7 @@
         "cat-3": {
           "type": "category",
           "settings": {
-            "title": "linha completa",
+            "title": "",
             "badge": "",
             "image": "shopify://shop_images/linha.jpg",
             "link": "shopify://collections/fitness",
