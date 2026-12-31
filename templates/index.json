@@ -274,6 +274,7 @@
     },
     "featured-offers": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
         "title": "Últimas  novidades",
         "subtitle": "Coleções nova",
@@ -284,6 +285,15 @@
         "show_secondary_image": true,
         "show_quick_add": true,
         "show_category": true
+      }
+    },
+    "trending": {
+      "type": "trending-now",
+      "settings": {
+        "title": "Vitrine da semana",
+        "subtitle": "Os produtos mais desejados do momento",
+        "collection": "vitrine",
+        "products_to_show": 16
       }
     },
     "featured-launches": {
@@ -378,15 +388,6 @@
         "btn_text": "#ffffff",
         "cta_text": "",
         "cta_url": ""
-      }
-    },
-    "trending": {
-      "type": "trending-now",
-      "settings": {
-        "title": "Vitrine da semana",
-        "subtitle": "Os produtos mais desejados do momento",
-        "collection": "vitrine",
-        "products_to_show": 8
       }
     },
     "drops": {
@@ -582,9 +583,9 @@
     "category-grid",
     "collection_with_image_6RTThL",
     "featured-offers",
+    "trending",
     "featured-launches",
     "lookbook_Jy9ERX",
-    "trending",
     "drops",
     "split_banner_GRDErK",
     "trust-badges",
