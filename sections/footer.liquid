@@ -362,6 +362,25 @@
       <p class="footer__developer">
         Desenvolvido por <a href="https://fagner-dev.vercel.app" target="_blank" rel="noopener">Mundo.Dev</a>
       </p>
+      <style>
+        .footer__developer {
+          margin: 0 0 4px;
+          font-size: calc(var(--font-size-xs, 0.6875rem) - 1px);
+          color: var(--footer-text, rgba(255, 255, 255, 0.7));
+          text-align: center;
+        }
+        .footer__developer a {
+          color: inherit;
+          font-weight: 700;
+          text-decoration: none;
+          transition: opacity var(--transition-fast, 0.2s);
+        }
+        .footer__developer a:hover {
+          opacity: 0.8;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      </style>
     </div>
   </div>
 </footer>
