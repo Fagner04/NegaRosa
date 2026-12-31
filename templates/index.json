@@ -257,11 +257,11 @@
       "name": "Coleção com imagem",
       "settings": {
         "collection": "new-era",
-        "products_count": 12,
+        "products_count": 48,
         "card_badge_text": "Lancamento",
         "section_background": "#f2f2f2",
         "background1": "#e5e4e4",
-        "image": "shopify://shop_images/Banner_2_site.webp",
+        "image": "shopify://shop_images/Banner_2_site.svg",
         "image_position": "left center",
         "text_color": "#3a3a3a",
         "title": "Novidades",
